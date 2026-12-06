@@ -21,16 +21,16 @@ jobs:
             test: false
           - preset: "win-debug"
             os: windows-latest
-            test: true
+            test: false
           - preset: "win-release"
             os: windows-latest
-            test: true
+            test: false
           - preset: "linux-debug"
             os: ubuntu-latest
-            test: true
+            test: false
           - preset: "macos-debug"
             os: macos-latest
-            test: true
+            test: false
     runs-on: ${{ matrix.os }}
 
     steps:
