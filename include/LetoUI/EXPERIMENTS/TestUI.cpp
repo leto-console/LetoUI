@@ -41,7 +41,8 @@ static UI_Label* SetupLabel(UI_Label* label)
 
     int rand_txt = Random<int>(0, sizeof(texts)/sizeof(*texts));
     label->SetText(texts[rand_txt]);
-    label->SetFont(leto_api_v1->Font->FindFont(6, LFT_V1_BASE_NORMAL));
+    label->SetFont(leto_api_v1->Font->FindFont(7, LFT_V1_MONO_NORMAL));
+    label->SetStyle({1,1});
     label->SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
     
     struct
@@ -146,16 +147,16 @@ protected:
 
 public:
     TestContainer_Scene() : UI_Object{ {160, 128}, get_root() },
-        container{ {100, 0 }, this, UI_ContainerType::Vertical }
+        container{ {120, 0 }, this, UI_ContainerType::Vertical }
     {
         //srand(0xC1A0C1A0);
         //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
         container.InitBaseCatchers();
-        container.SetPosition({60, 10});
+        container.SetPosition({20, 10});
         container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
         container.Select(true);
 
-        const Point2_i size{90, 20};
+        const Point2_i size{110, 20};
 
         UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), size, &container);
         button->InitBaseCatchers();
