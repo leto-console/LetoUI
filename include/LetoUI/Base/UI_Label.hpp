@@ -25,9 +25,9 @@ public:
 	UI_Label(Point2_i size = {}, const LetoAllocator_V1* allocator = nullptr) 
 		: UI_Alignable{ size, allocator }
 	{ }
-	UI_Label(Point2_i size, UI_Object& parent)
-		: UI_Alignable{ size, parent }
-	{ }
+	//UI_Label(Point2_i size, UI_Object& parent)
+	//	: UI_Alignable{ size, parent }
+	//{ }
 	
 	void Setup(
 		StaticTextView text,

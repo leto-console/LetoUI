@@ -27,6 +27,7 @@ enum UI_Events
 	UIE_NONE = 0,
 
 	UIE_ON_ENABLE,				///< UI object is enabled (by Enable), data: UID_TRUE | UID_FALSE
+	UIE_ON_SHOW,				///< UI object is visible (by Show), data: UID_TRUE | UID_FALSE
 	UIE_ON_SELECT,				///< UI object is selected (by Select), data: UID_TRUE | UID_FALSE
 	UIE_ON_HOVER,				///< UI object is hovered (by Select), data: UID_TRUE | UID_FALSE
 	UIE_ON_MOVE,				///< UI object is moved (by SetPosition)
@@ -37,9 +38,9 @@ enum UI_DataFlag
 {
 	UID_ANY_DATA 	= 0,				///< Any UI data
 	UID_FROM_PARENT = (1u << 0),		///< 
-	UID_FROM_CHILD 	= (1u << 0),		///< 
-	UID_FALSE 		= (1u << 1),		///< UI data `false`
-	UID_TRUE 		= (1u << 2),		///< UI data `true`
+	UID_FROM_CHILD 	= (1u << 1),		///< 
+	UID_FALSE 		= (1u << 2),		///< UI data `false`
+	UID_TRUE 		= (1u << 3),		///< UI data `true`
 };
 
 class UI_Object
@@ -48,6 +49,7 @@ protected:
 	enum
 	{
 		UIF_ENABLED,		///< Object enabled flag
+		UIF_VISIBLE,		///< Object visible flag
 		UIF_SELECTED, 		///< Object selected flag
 		UIF_HOVERED, 		///< Object hovered flag
 	};
@@ -71,14 +73,16 @@ public:
 	UI_Object(Point2_i size = {}, const LetoAllocator_V1* allocator = nullptr) 
 		: size{ size }, childs{ allocator }
 	{ }
-	UI_Object(Point2_i size, UI_Object& parent)
-		: size{ size }, childs{ parent.GetAllocator() }, parent{ &parent }
-	{ }
 	virtual ~UI_Object() = default;
 
 	const LetoAllocator_V1* GetAllocator() const
 	{
 		return childs.get_allocator();
+	}
+
+	const UI_Object* GetParent() const
+	{
+		return parent;
 	}
 		
 	void Enable(bool enable) 
@@ -91,8 +95,20 @@ public:
 	}
 	void Enable() 			{ Enable(true); }
 	void Disable() 			{ Enable(false); }
-	bool IsEnabled() const { return CheckFlag(UIF_ENABLED); }
+	bool IsEnabled() const 	{ return CheckFlag(UIF_ENABLED); }
 	
+	void Show(bool show) 
+	{ 
+		if (SetFlag(UIF_VISIBLE, show))
+		{
+			SendUIEvent(UIE_ON_SHOW, show ? UID_TRUE : UID_FALSE);
+			Invalidate();
+		}
+	}
+	void Show() 			{ Show(true); }
+	void Hide() 			{ Show(false); }
+	bool IsVisible() const	{ return CheckFlag(UIF_VISIBLE); }
+
 	void Select(bool select)
 	{
 		if (SetFlag(UIF_SELECTED, select))
@@ -147,6 +163,7 @@ public:
 	UI_Object& AddChild(UI_Object* child, bool enable = false)
 	{
 		if (enable) child->Enable(true);
+		child->SetParent(this);
 		childs.push_back(child);
 		Invalidate();
 		return *this;
@@ -158,6 +175,7 @@ public:
 	UI_Object& RemoveChild(UI_Object* child)
 	{
 		childs.remove(child);
+		child->RemoveParent();
 		Invalidate();
 		return *this;
 	}
@@ -210,6 +228,19 @@ protected:
 	bool SetFlag(uint8_t flag, bool state);
 	
 	bool CheckFlag(uint8_t flag) const;
+
+	void SetParent(UI_Object* object)
+	{
+		if (parent) return;
+		parent = object;
+		childs.init_allocator(object->GetAllocator());
+	}
+
+	void RemoveParent()
+	{
+		if (!parent) return;
+		parent = nullptr;
+	}
 
 private:
 	UI_Object* parent{ };

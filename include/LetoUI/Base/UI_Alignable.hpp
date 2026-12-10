@@ -32,9 +32,9 @@ public:
 	UI_Alignable(Point2_i size = {}, const LetoAllocator_V1* allocator = nullptr) 
 		: UI_Object{ size, allocator }
 	{ }
-	UI_Alignable(Point2_i size, UI_Object& parent)
-		: UI_Object{ size, parent }
-	{ }
+	//UI_Alignable(Point2_i size, UI_Object& parent)
+	//	: UI_Object{ size, parent }
+	//{ }
 
 	// Установить горизонтальное выравнивание
 	void SetAlign(UI_XAlign _x_align, UI_YAlign _y_align)

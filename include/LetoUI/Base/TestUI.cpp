@@ -86,7 +86,7 @@ public:
         Point2_i p{90, 20};
 
         for (int i = 0; i < 32; ++i)
-            AddChild(SetupLabel(leto_new UI_Label(p, *this)));
+            AddChild(SetupLabel(leto_new UI_Label(p)));
  
         Enable(true);
     }
@@ -148,12 +148,12 @@ public:
         container.Select(true);
 
         Point2_i p{90, 20};
-        container << SetupLabel(leto_new UI_Label(p, *this));
-        container << SetupLabel(leto_new UI_Label(p, *this));
-        container << SetupLabel(leto_new UI_Label(p, *this));
-        container << SetupLabel(leto_new UI_Label(p, *this));
+        container << SetupLabel(leto_new UI_Label(p));
+        container << SetupLabel(leto_new UI_Label(p));
+        container << SetupLabel(leto_new UI_Label(p));
+        container << SetupLabel(leto_new UI_Label(p));
 
-        UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), p, *this);
+        UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), p);
         button->InitBaseCatchers();
         container << SetupLabel(button);
 
