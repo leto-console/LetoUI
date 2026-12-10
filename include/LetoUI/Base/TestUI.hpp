@@ -8,14 +8,14 @@
 
 #include "LetoCoreExport.h"
 
-#include <Graphics/IScreen.hpp>
 #include <LetoABI/AppEvent.h>
+#include <LetoAPI_V1/LetoAPI_V1.h>
 
 extern LETO_CORE_EXPORT void TestUI_Init();
 
 extern LETO_CORE_EXPORT void TestUI_DeInit();
 
-extern LETO_CORE_EXPORT void TestUI_Draw(IScreen& screen);
+extern LETO_CORE_EXPORT void TestUI_Draw(LetoScreen_V1* screen);
 
 extern LETO_CORE_EXPORT void TestUI_OnEvent(const AppEvent& event);
 

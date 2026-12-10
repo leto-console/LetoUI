@@ -223,10 +223,10 @@ void TestUI_DeInit()
     object = nullptr;
 }
 
-void TestUI_Draw(IScreen &screen)
+void TestUI_Draw(LetoScreen_V1* screen)
 {
     if (!object) return;
-    object->Draw(IScreen::ToHandle(&screen));
+    object->Draw(screen);
 }
 
 void TestUI_OnEvent(const AppEvent &event)
