@@ -5,6 +5,8 @@
 
 #include <LetoUI/Base/UI_Themes.hpp>
 
+#include <cstring>
+
 NEW_LETO_UI_USING
 
 void UI_Label::ObjectDraw(LetoScreen_V1 *screen)
