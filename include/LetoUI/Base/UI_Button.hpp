@@ -24,12 +24,7 @@ class UI_Button : public Derived
 {
     static_assert(std::is_base_of_v<UI_Object, Derived>, "UI_Object must be base of Derived");
 public:
-	UI_Button(ICaller& caller, Point2_i size = {}, const LetoAllocator_V1* allocator = nullptr) 
-		: Derived{ size, allocator }, catcher{ this, &UI_Button::ButtonEvent }, caller{ caller }
-	{
-        UI_Object::AddChild(&catcher, true);
-    }
-	UI_Button(ICaller& caller, Point2_i size, UI_Object& parent)
+	UI_Button(ICaller& caller, Point2_i size = {}, UI_Object* parent = nullptr) 
 		: Derived{ size, parent }, catcher{ this, &UI_Button::ButtonEvent }, caller{ caller }
 	{
         UI_Object::AddChild(&catcher, true);

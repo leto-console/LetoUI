@@ -70,7 +70,8 @@ void IButtonCatcher::ObjectLoop()
 bool IButtonCatcher::ObjectOnEvent(const AppEvent &event)
 {
     uint8_t button_idx{};
-    if (!GetIdxByID(button_idx, event.id))
+    if (event.source != AE_Button ||
+        !GetIdxByID(button_idx, event.id))
         return false;
         
     uint32_t now_ms = leto_api_v1->Globals->GetCurrentMs();

@@ -25,17 +25,16 @@ enum class UI_ContainerType
 class UI_Container : public UI_Alignable
 {
 public:
-	UI_Container(UI_ContainerType type, Point2_i size, const LetoAllocator_V1* allocator = nullptr)
-        : UI_Alignable{ size, allocator }, type{ type }, layers{ allocator },
+	UI_Container(UI_ContainerType type, Point2_i size, UI_Object* parent = nullptr)
+        : UI_Alignable{ size, parent }, type{ type },
 		prev_catcher{ this, &UI_Container::OnPrev },
 		next_catcher{ this, &UI_Container::OnNext }
 	{ 
 		AddChild(&prev_catcher);
 		AddChild(&next_catcher);
+		if (parent) 
+			layers.init_allocator(parent->GetAllocator());
 	}
-	UI_Container(UI_ContainerType type, Point2_i size, UI_Object& parent)
-        : UI_Container{ type, size, parent.GetAllocator() }
-	{ }
 
 	void InitBaseCatchers()
 	{
@@ -56,6 +55,8 @@ public:
 		
 	void AddLayer(UI_Object* layer)
 	{
+		if (!layer || layer->GetParent() && layer->GetParent() != this) 
+			return;
 		layers.push_back(layer);
 		RefreshAlign();
 		UpdateLayer();

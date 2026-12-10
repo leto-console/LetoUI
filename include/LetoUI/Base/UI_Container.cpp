@@ -8,10 +8,14 @@ bool UI_Container::ObjectOnEvent(const AppEvent &event)
 {            
     UI_Alignable::ObjectOnEvent(event);
 
-    if (IsUIEvent(event, UIE_ON_SELECT))
+    if (IsUIEvent(event))
     {
-        UpdateLayer();
+        if (IsUIEvent(event, UIE_ON_SELECT))
+            UpdateLayer();
+        if (event.data & UID_FROM_CHILD) 
+            return false;
     }
+
 
     return layer_ptr && layer_ptr->OnEvent(event);
 }

@@ -19,7 +19,8 @@ void IEncoderCatcher::ObjectLoop()
 
 bool IEncoderCatcher::ObjectOnEvent(const AppEvent &event)
 {
-    if (event.id != encoder_id)
+    if (event.source != AE_Encoder ||
+        event.id != encoder_id)
         return false;
     
     if (EncoderEvent::IsTurnedLeft(event))

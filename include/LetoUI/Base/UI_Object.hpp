@@ -37,8 +37,8 @@ enum UI_Events
 enum UI_DataFlag
 {
 	UID_ANY_DATA 	= 0,				///< Any UI data
-	UID_FROM_PARENT = (1u << 0),		///< 
-	UID_FROM_CHILD 	= (1u << 1),		///< 
+	UID_FROM_PARENT = (1u << 0),		///< UI event from parent to childs
+	UID_FROM_CHILD 	= (1u << 1),		///< UI event from child to parent
 	UID_FALSE 		= (1u << 2),		///< UI data `false`
 	UID_TRUE 		= (1u << 3),		///< UI data `true`
 };
@@ -70,9 +70,11 @@ protected:
 	}
 
 public:
-	UI_Object(Point2_i size = {}, const LetoAllocator_V1* allocator = nullptr) 
-		: size{ size }, childs{ allocator }
-	{ }
+	UI_Object(Point2_i size = {}, UI_Object* parent = nullptr) 
+		: size{ size }, parent{ parent }
+	{ 
+		if (parent) childs.init_allocator(parent->GetAllocator());
+	}
 	virtual ~UI_Object() = default;
 
 	const LetoAllocator_V1* GetAllocator() const
@@ -155,31 +157,40 @@ public:
 	}
 	Point2_i GetSize() const { return size; }
 
-
 	/**
 	 * @brief Добавить дочерний объект
 	 * @note Добавленный объект будет отрисован на самом переднем плане
 	 */
 	UI_Object& AddChild(UI_Object* child, bool enable = false)
 	{
-		if (!child) return *this;
+		if (!child || child->GetParent() && child->GetParent() != this)
+			return *this;
 		if (enable) child->Enable(true);
-		child->SetParent(this);
 		childs.push_back(child);
 		Invalidate();
 		return *this;
 	}
 	
 	/**
-	 * @brief Добавить дочерний объект
+	 * @brief Удалить дочерний объект
 	 */
 	UI_Object& RemoveChild(UI_Object* child)
 	{
-		if (!child) return *this;
+		if (!child || child->GetParent() && child->GetParent() != this) 
+			return *this;
 		childs.remove(child);
-		child->RemoveParent();
 		Invalidate();
 		return *this;
+	}
+
+	List<UI_Object*>& GetChilds()
+	{
+		return childs;
+	}
+
+	const List<UI_Object*>& GetChilds() const
+	{
+		return childs;
 	}
 	
 	/**
@@ -206,10 +217,8 @@ public:
 	 * @brief Главная функция обработки событий
 	 */
 	bool OnEvent(const AppEvent& event);
-		
+	
 protected:
-	List<UI_Object*> childs;
-
 	virtual void ObjectDraw(LetoScreen_V1* screen) { (void)screen; };
 	virtual void ObjectLoop() { };
 	virtual bool ObjectOnEvent(const AppEvent& event) { (void)event; return false; };
@@ -231,21 +240,9 @@ protected:
 	
 	bool CheckFlag(uint8_t flag) const;
 
-	void SetParent(UI_Object* object)
-	{
-		if (parent || !object) return;
-		parent = object;
-		childs.init_allocator(object->GetAllocator());
-	}
-
-	void RemoveParent()
-	{
-		if (!parent) return;
-		parent = nullptr;
-	}
-
 private:
 	UI_Object* parent{ };
+	List<UI_Object*> childs;
 
 	uint32_t flags{ };
 	Point2_i pos{ }, size{ };

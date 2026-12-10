@@ -2,7 +2,8 @@
 
 NEW_LETO_UI_USING
 
-void UI_Object::InvalidateRect(const Rect_i& rect)
+
+void UI_Object::InvalidateRect(const Rect_i &rect)
 {
 	//leto::graphics::InvalidateRect(rect.pos, rect.size);
 }
@@ -54,8 +55,8 @@ bool UI_Object::OnEventChilds(const AppEvent &event)
     AppEvent child_event = event;
     if (IsUIEvent(child_event))
     {
-        // Событие от ребенка идет только вверх по иерархии
-        //if (child_event.data & UID_FROM_CHILD) return false;
+        // Событие для детей идет только вниз иерархии
+        if (child_event.data & UID_FROM_CHILD) return false;
         child_event.data |= UID_FROM_PARENT;
     }  
 
@@ -69,7 +70,7 @@ bool UI_Object::OnEventChilds(const AppEvent &event)
 
 bool UI_Object::OnEventParent(const AppEvent &event)
 {
-    // В родителя отсылаются только UI события, не пришедшие от него же
+    // Для родителя отсылаются только UI события, не пришедшие от него же
     if (!IsUIEvent(event) || event.data & UID_FROM_PARENT)
         return false;
     

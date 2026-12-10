@@ -3,6 +3,7 @@
 #include "UI_Object.hpp"
 #include "UI_Label.hpp"
 #include "UI_Container.hpp"
+#include "UI_Root.hpp"
 
 NEW_LETO_UI_USING
 
@@ -72,6 +73,12 @@ static UI_Label* SetupLabel(UI_Label* label)
     return label;
 }
 
+static UI_Object* get_root()
+{
+    static UI_Root root_ui(leto_api_v1->Globals->GetAllocator());
+    return &root_ui;
+}
+
 class TestUI_Scene : public UI_Object
 {
 protected:
@@ -79,7 +86,7 @@ protected:
     Timer rand_timer;
 
 public:
-    TestUI_Scene() : UI_Object{ {160, 128}, leto_api_v1->Globals->GetAllocator() }
+    TestUI_Scene() : UI_Object{ {160, 128}, get_root() }
     {
         //srand(0xC1A0C1A0);
         rand_timer.Start(50);
@@ -101,7 +108,7 @@ public:
         rand_timer.Start();
         
         uint8_t idx = 0;
-        for (UI_Object* obj : childs)
+        for (UI_Object* obj : GetChilds())
         {
             Point2_i pos = obj->GetPosition();
             if (pos.x > 0 && pos.x < 160 &&
@@ -138,8 +145,8 @@ protected:
     Timer start;
 
 public:
-    TestContainer_Scene() : UI_Object{ {160, 128}, leto_api_v1->Globals->GetAllocator() },
-        container{ UI_ContainerType::Vertical, {160, 0 }, *this }
+    TestContainer_Scene() : UI_Object{ {160, 128}, get_root() },
+        container{ UI_ContainerType::Vertical, {160, 0 }, this }
     {
         //srand(0xC1A0C1A0);
         //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
@@ -147,15 +154,16 @@ public:
         container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
         container.Select(true);
 
-        Point2_i p{90, 20};
-        container << SetupLabel(leto_new UI_Label(p));
-        container << SetupLabel(leto_new UI_Label(p));
-        container << SetupLabel(leto_new UI_Label(p));
-        container << SetupLabel(leto_new UI_Label(p));
+        const Point2_i size{90, 20};
 
-        UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), p);
+        UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), size, &container);
         button->InitBaseCatchers();
         container << SetupLabel(button);
+
+        container << SetupLabel(leto_new UI_Label(size, &container));
+        container << SetupLabel(leto_new UI_Label(size, &container));
+        container << SetupLabel(leto_new UI_Label(size, &container));
+        container << SetupLabel(leto_new UI_Label(size, &container));
 
         //container.Invalidate();
         start.Start(800);
