@@ -162,6 +162,7 @@ public:
 	 */
 	UI_Object& AddChild(UI_Object* child, bool enable = false)
 	{
+		if (!child) return *this;
 		if (enable) child->Enable(true);
 		child->SetParent(this);
 		childs.push_back(child);
@@ -174,6 +175,7 @@ public:
 	 */
 	UI_Object& RemoveChild(UI_Object* child)
 	{
+		if (!child) return *this;
 		childs.remove(child);
 		child->RemoveParent();
 		Invalidate();
@@ -231,7 +233,7 @@ protected:
 
 	void SetParent(UI_Object* object)
 	{
-		if (parent) return;
+		if (parent || !object) return;
 		parent = object;
 		childs.init_allocator(object->GetAllocator());
 	}
