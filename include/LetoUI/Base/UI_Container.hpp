@@ -25,11 +25,12 @@ enum class UI_ContainerType
 class UI_Container : public UI_Alignable
 {
 public:
-	UI_Container(UI_ContainerType type, Point2_i size, UI_Object* parent = nullptr)
-        : UI_Alignable{ size, parent }, type{ type },
+	UI_Container(Point2_i size, UI_Object* parent, UI_ContainerType type)
+        : UI_Alignable{ size, parent },
 		prev_catcher{ this, &UI_Container::OnPrev },
-		next_catcher{ this, &UI_Container::OnNext }
-	{ 
+		next_catcher{ this, &UI_Container::OnNext },
+		type{ type }
+	{
 		AddChild(&prev_catcher);
 		AddChild(&next_catcher);
 		if (parent) 
@@ -55,7 +56,7 @@ public:
 		
 	void AddLayer(UI_Object* layer)
 	{
-		if (!layer || layer->GetParent() && layer->GetParent() != this) 
+		if (!layer || (layer->GetParent() && layer->GetParent() != this)) 
 			return;
 		layers.push_back(layer);
 		RefreshAlign();

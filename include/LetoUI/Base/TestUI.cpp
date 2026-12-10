@@ -146,7 +146,7 @@ protected:
 
 public:
     TestContainer_Scene() : UI_Object{ {160, 128}, get_root() },
-        container{ UI_ContainerType::Vertical, {100, 0 }, this }
+        container{ {100, 0 }, this, UI_ContainerType::Vertical }
     {
         //srand(0xC1A0C1A0);
         //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);

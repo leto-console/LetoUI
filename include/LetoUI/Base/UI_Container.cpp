@@ -78,6 +78,9 @@ void UI_Container::RefreshAlign()
     case UI_ContainerAlign::End:
         GetAxis(align_offset) = GetAxis(GetSize()) - length;
         break;
+    case UI_ContainerAlign::Begin:
+    default:
+        break;
     };
 
     Point2_i list_offset{};
@@ -93,6 +96,9 @@ void UI_Container::RefreshAlign()
             break;
         case UI_ContainerAlign::End:
             GetAxis(p, true) += (GetAxis(GetSize(), true) - GetAxis(layer->GetSize(), true));
+            break;
+        case UI_ContainerAlign::Begin:
+        default:
             break;
         };
         

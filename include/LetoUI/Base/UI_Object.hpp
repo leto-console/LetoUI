@@ -163,7 +163,7 @@ public:
 	 */
 	UI_Object& AddChild(UI_Object* child, bool enable = false)
 	{
-		if (!child || child->GetParent() && child->GetParent() != this)
+		if (!child || (child->GetParent() && child->GetParent() != this))
 			return *this;
 		if (enable) child->Enable(true);
 		childs.push_back(child);
@@ -176,7 +176,7 @@ public:
 	 */
 	UI_Object& RemoveChild(UI_Object* child)
 	{
-		if (!child || child->GetParent() && child->GetParent() != this) 
+		if (!child || (child->GetParent() && child->GetParent() != this)) 
 			return *this;
 		childs.remove(child);
 		Invalidate();
@@ -241,11 +241,11 @@ protected:
 	bool CheckFlag(uint8_t flag) const;
 
 private:
-	UI_Object* parent{ };
-	List<UI_Object*> childs;
-
 	uint32_t flags{ };
 	Point2_i pos{ }, size{ };
+
+	UI_Object* parent{ };
+	List<UI_Object*> childs;
 
 	void InvalidateRect();
 };
