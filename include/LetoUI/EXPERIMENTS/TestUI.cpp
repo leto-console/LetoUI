@@ -1,15 +1,19 @@
 #include "TestUI.hpp"
 
-#include "UI_Object.hpp"
-#include "UI_Label.hpp"
-#include "UI_Container.hpp"
-#include "UI_Root.hpp"
+#include <LetoUI/Base/UI_Object.hpp>
+#include <LetoUI/Base/UI_Container.hpp>
+#include <LetoUI/Base/UI_Root.hpp>
+#include <LetoUI/Base/UI_Button.hpp>
+#include <LetoUI/Text/UI_Label.hpp>
 
-NEW_LETO_UI_USING
+#include <Input/EncoderEvent.hpp>
+
+#include <Time/Timer.hpp>
 
 #include <cstdlib>
 
-#include <Time/Timer.hpp>
+
+NEW_LETO_UI_USING
 
 static float RandomFloat()
 {
@@ -128,10 +132,6 @@ public:
         }
     }
 };
-
-#include <Input/EncoderEvent.hpp>
-
-#include <LetoUI/Base/UI_Button.hpp>
 
 struct Caller : public ICaller
 {
