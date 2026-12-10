@@ -146,11 +146,12 @@ protected:
 
 public:
     TestContainer_Scene() : UI_Object{ {160, 128}, get_root() },
-        container{ UI_ContainerType::Vertical, {160, 0 }, this }
+        container{ UI_ContainerType::Vertical, {100, 0 }, this }
     {
         //srand(0xC1A0C1A0);
         //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
         container.InitBaseCatchers();
+        container.SetPosition({60, 10});
         container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
         container.Select(true);
 
@@ -179,7 +180,7 @@ public:
         if (!start.Expired(false))
         {
             Point2_i size = container.GetSize();
-            size.y = start.GetProgress() * 128;
+            size.y = start.GetProgress() * 108;
             container.SetSize(size);
         }
     }
@@ -214,6 +215,7 @@ void TestUI_Init()
 {
     object = leto_new TestContainer_Scene{};
     object->Enable(true);
+    object->Show(true);
 }
 
 void TestUI_DeInit()

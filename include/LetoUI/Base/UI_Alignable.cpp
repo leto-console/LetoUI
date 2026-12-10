@@ -26,7 +26,7 @@ Point2_i UI_Alignable::AlignRect(Rect_i rect)
         rect.pos.y = (GetSize().y - rect.size.y) / 2;
         break;
     case UI_YAlign::BOTTOM:
-        rect.pos.y = (GetSize().y - rect.size.x);
+        rect.pos.y = (GetSize().y - rect.size.y);
         break;
     case UI_YAlign::TOP:
     default:

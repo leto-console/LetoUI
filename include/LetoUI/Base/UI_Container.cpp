@@ -4,6 +4,15 @@
 
 NEW_LETO_UI_USING
 
+void UI_Container::ObjectDraw(LetoScreen_V1 *screen)
+{
+    for (UI_Object* layer : layers)
+        layer->Draw(screen);
+        
+    if (BaseDrawSelection(screen, *this)) return;
+    if (BaseDrawHover(screen, *this)) return;
+}
+
 bool UI_Container::ObjectOnEvent(const AppEvent &event)
 {            
     UI_Alignable::ObjectOnEvent(event);
@@ -16,8 +25,15 @@ bool UI_Container::ObjectOnEvent(const AppEvent &event)
             return false;
     }
 
-
     return layer_ptr && layer_ptr->OnEvent(event);
+}
+
+void UI_Container::ObjectLoop()
+{
+    UI_Alignable::ObjectLoop();
+
+    for (UI_Object* layer : layers)
+        layer->Loop();
 }
 
 void UI_Container::OnPrev()
@@ -64,23 +80,28 @@ void UI_Container::RefreshAlign()
         break;
     };
 
-    Point2_i p = GetPosition() + align_offset;
+    Point2_i list_offset{};
+
     for (UI_Object* layer : layers)
     {
+        Point2_i p = GetPosition() + align_offset;
+
         switch (GetContainerAlign(true))
         {
         case UI_ContainerAlign::Center:
-            GetAxis(p, true) = (GetAxis(GetSize(), true) - GetAxis(layer->GetSize(), true)) / 2;
+            GetAxis(p, true) += (GetAxis(GetSize(), true) - GetAxis(layer->GetSize(), true)) / 2;
             break;
         case UI_ContainerAlign::End:
-            GetAxis(p, true) = (GetAxis(GetSize(), true) - GetAxis(layer->GetSize(), true));
+            GetAxis(p, true) += (GetAxis(GetSize(), true) - GetAxis(layer->GetSize(), true));
             break;
         };
+        
+        p += list_offset;
 
         layer->SetPosition(p);
         
-        GetAxis(p) += GetAxis(layer->GetSize());
-        GetAxis(p) += margin;
+        GetAxis(list_offset) += GetAxis(layer->GetSize());
+        GetAxis(list_offset) += margin;
     }
 
     Invalidate();
@@ -99,13 +120,4 @@ void UI_Container::UpdateLayer()
     {
         layer_ptr = nullptr;
     }
-}
-
-void UI_Container::ObjectDraw(LetoScreen_V1 *screen)
-{
-    for (UI_Object* layer : layers)
-        layer->Draw(screen);
-        
-    if (BaseDrawSelection(screen, *this)) return;
-    if (BaseDrawHover(screen, *this)) return;
 }

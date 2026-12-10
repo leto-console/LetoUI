@@ -31,7 +31,9 @@ class UI_Alignable : public UI_Object
 public:
 	UI_Alignable(Point2_i size = {}, UI_Object* parent = nullptr) 
 		: UI_Object{ size, parent }
-	{ }
+	{ 
+		Show();
+	}
 
 	// Установить горизонтальное выравнивание
 	void SetAlign(UI_XAlign _x_align, UI_YAlign _y_align)

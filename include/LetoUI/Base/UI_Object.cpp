@@ -15,7 +15,7 @@ void UI_Object::Invalidate()
 
 void UI_Object::Draw(LetoScreen_V1 *screen)
 {
-    if (!IsEnabled()) return;
+    if (!IsVisible()) return;
     /// Самый передний объект отрисовывается 
     /// самым последним
     for (UI_Object* child : childs)

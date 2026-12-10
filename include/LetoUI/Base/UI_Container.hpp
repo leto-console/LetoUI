@@ -125,6 +125,8 @@ protected:
 	void ObjectDraw(LetoScreen_V1* screen) override;
 	
 	bool ObjectOnEvent(const AppEvent& event) override;
+
+	void ObjectLoop() override;
 	
 	void OnPrev();
 	
