@@ -35,7 +35,7 @@ bool UI_Object::OnEvent(const AppEvent &event)
 {
     // События UI распространяются на все элементы без возможности захватить их
     if (IsUIEvent(event))
-    {        
+    {
         ObjectOnEvent(event);
         OnEventChilds(event);
         OnEventParent(event); //TODO:!!! recursive

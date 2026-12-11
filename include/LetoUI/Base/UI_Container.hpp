@@ -25,17 +25,7 @@ enum class UI_ContainerType
 class UI_Container : public UI_Alignable
 {
 public:
-	UI_Container(Point2_i size, UI_Object* parent, UI_ContainerType type)
-        : UI_Alignable{ size, parent },
-		prev_catcher{ this, &UI_Container::OnPrev },
-		next_catcher{ this, &UI_Container::OnNext },
-		type{ type }
-	{
-		AddChild(&prev_catcher);
-		AddChild(&next_catcher);
-		if (parent) 
-			layers.init_allocator(parent->GetAllocator());
-	}
+	UI_Container(Point2_i size, UI_Object* parent, UI_ContainerType type);
 
 	void InitBaseCatchers()
 	{
@@ -43,17 +33,9 @@ public:
 		ButtonCatchNext(type == UI_ContainerType::Horizontal ? SYSTEM_BTN_RIGHT : SYSTEM_BTN_DOWN);
 	}
 	
-	void ButtonCatchPrev(uint8_t button_id) 
-	{ 
-		prev_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
-		prev_catcher.SetHoldTime(200, 100);
-	}
-	void ButtonCatchNext(uint8_t button_id) 
-	{ 
-		next_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
-		next_catcher.SetHoldTime(200, 100);
-	}
-		
+	void ButtonCatchPrev(uint8_t button_id);
+	void ButtonCatchNext(uint8_t button_id);
+
 	void AddLayer(UI_Object* layer)
 	{
 		if (!layer || (layer->GetParent() && layer->GetParent() != this)) 

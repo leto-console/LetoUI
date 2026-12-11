@@ -1,14 +1,11 @@
 #include "TestUI.hpp"
 
 #include <LetoUI/Base/UI_Object.hpp>
-#include <LetoUI/Base/UI_Container.hpp>
 #include <LetoUI/Base/UI_Root.hpp>
 #include <LetoUI/Base/UI_Button.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
 
 #include <Input/EncoderEvent.hpp>
-
-#include <Time/Timer.hpp>
 
 #include <cstdlib>
 
@@ -84,160 +81,118 @@ static UI_Object* get_root()
     return &root_ui;
 }
 
-class TestUI_Scene : public UI_Object
-{
-protected:
-    UI_Label* label = nullptr;
-    Timer rand_timer;
-
-public:
-    TestUI_Scene() : UI_Object{ {160, 128}, get_root() }
-    {
-        //srand(0xC1A0C1A0);
-        rand_timer.Start(50);
-        Point2_i p{90, 20};
-
-        for (int i = 0; i < 32; ++i)
-            AddChild(SetupLabel(leto_new UI_Label(p)));
- 
-        Enable(true);
-    }
-
-    void ObjectDraw(LetoScreen_V1* screen) override
-    {
-    }
-
-    void ObjectLoop() override
-    {
-        if (!rand_timer.Expired()) return;
-        rand_timer.Start();
-        
-        uint8_t idx = 0;
-        for (UI_Object* obj : GetChilds())
-        {
-            Point2_i pos = obj->GetPosition();
-            if (pos.x > 0 && pos.x < 160 &&
-                pos.y > 0 && pos.y < 128)
-            {
-                int A = (idx / 8) + 2;
-                pos.x += Random<int>(-A, A+1);
-                pos.y += Random<int>(-A, A+1);
-            }
-            else
-            {
-                pos.x = Random<int>(0, 160);
-                pos.y = Random<int>(0, 128);
-            }
-            obj->SetPosition(pos);
-            idx++;
-        }
-    }
-};
-
 struct Caller : public ICaller
 {
     void Call() override { }
 };
 
-class TestContainer_Scene : public UI_Object
+TestContainer_Scene::TestContainer_Scene(ISceneManager*) 
+    : UI_Scene{ {160, 128}, get_root() },
+    container{ {120, 0 }, this, UI_ContainerType::Vertical }
 {
-protected:
-    UI_Container container;
-    Timer start;
+    //srand(0xC1A0C1A0);
+    //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
+    container.InitBaseCatchers();
+    container.SetPosition({20, 10});
+    container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
+    container.Select(true);
 
-public:
-    TestContainer_Scene() : UI_Object{ {160, 128}, get_root() },
-        container{ {120, 0 }, this, UI_ContainerType::Vertical }
+    const Point2_i size{110, 20};
+
+    UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), size, &container);
+    button->InitBaseCatchers();
+    container << SetupLabel(button);
+
+    container << SetupLabel(leto_new UI_Label(size, &container));
+    container << SetupLabel(leto_new UI_Label(size, &container));
+    container << SetupLabel(leto_new UI_Label(size, &container));
+    container << SetupLabel(leto_new UI_Label(size, &container));
+
+    //container.Invalidate();
+    start.Start(800);
+    AddChild(&container, true);
+
+    Enable(true);
+    Show(true);
+}
+
+void TestContainer_Scene::ObjectDraw(LetoScreen_V1* screen)
+{
+}
+
+void TestContainer_Scene::ObjectLoop()
+{
+    if (!start.Expired(false))
     {
-        //srand(0xC1A0C1A0);
-        //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
-        container.InitBaseCatchers();
-        container.SetPosition({20, 10});
-        container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
-        container.Select(true);
-
-        const Point2_i size{110, 20};
-
-        UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), size, &container);
-        button->InitBaseCatchers();
-        container << SetupLabel(button);
-
-        container << SetupLabel(leto_new UI_Label(size, &container));
-        container << SetupLabel(leto_new UI_Label(size, &container));
-        container << SetupLabel(leto_new UI_Label(size, &container));
-        container << SetupLabel(leto_new UI_Label(size, &container));
-
-        //container.Invalidate();
-        start.Start(800);
-        AddChild(&container, true);
+        Point2_i size = container.GetSize();
+        size.y = start.GetProgress() * 108;
+        container.SetSize(size);
     }
+}
 
-    void ObjectDraw(LetoScreen_V1* screen) override
+bool TestContainer_Scene::ObjectOnEvent(const AppEvent& event)
+{
+    if (EncoderEvent::IsTurnedLeft(event))
     {
+        Point2_i size = container.GetSize();
+        size.x--;
+        container.SetSize(size);
+        return true;
     }
-
-    void ObjectLoop() override
+    else if (EncoderEvent::IsTurnedRight(event))
     {
-        if (!start.Expired(false))
+        UI_Object* cur_obj;
+        if (container.GetCurrentLayer(cur_obj))
         {
-            Point2_i size = container.GetSize();
-            size.y = start.GetProgress() * 108;
-            container.SetSize(size);
+            Point2_i size = cur_obj->GetSize();
+            size.y++;
+            cur_obj->SetSize(size);
         }
+        return true;
     }
+    return false;
+}
 
-    bool ObjectOnEvent(const AppEvent& event) override
+TestUI_Scene::TestUI_Scene(ISceneManager* manager)
+    : UI_Scene{ {160, 128}, get_root() }
+{
+    //srand(0xC1A0C1A0);
+    rand_timer.Start(50);
+    Point2_i p{90, 20};
+
+    for (int i = 0; i < 32; ++i)
+        AddChild(SetupLabel(leto_new UI_Label(p)));
+
+    Enable(true);
+    Show(true);
+}
+
+void TestUI_Scene::ObjectDraw(LetoScreen_V1 *screen)
+{
+}
+
+void TestUI_Scene::ObjectLoop()
+{
+    if (!rand_timer.Expired()) return;
+    rand_timer.Start();
+    
+    uint8_t idx = 0;
+    for (UI_Object* obj : GetChilds())
     {
-        if (EncoderEvent::IsTurnedLeft(event))
+        Point2_i pos = obj->GetPosition();
+        if (pos.x > 0 && pos.x < 160 &&
+            pos.y > 0 && pos.y < 128)
         {
-            Point2_i size = container.GetSize();
-            size.x--;
-            container.SetSize(size);
-            return true;
+            int A = (idx / 8) + 2;
+            pos.x += Random<int>(-A, A+1);
+            pos.y += Random<int>(-A, A+1);
         }
-        else if (EncoderEvent::IsTurnedRight(event))
+        else
         {
-            UI_Object* cur_obj;
-            if (container.GetCurrentLayer(cur_obj))
-            {
-                Point2_i size = cur_obj->GetSize();
-                size.y++;
-                cur_obj->SetSize(size);
-            }
-            return true;
+            pos.x = Random<int>(0, 160);
+            pos.y = Random<int>(0, 128);
         }
-        return false;
+        obj->SetPosition(pos);
+        idx++;
     }
-};
-
-static UI_Object* object = nullptr;
-
-void TestUI_Init()
-{
-    object = leto_new TestContainer_Scene{};
-    object->Enable(true);
-    object->Show(true);
-}
-
-void TestUI_DeInit()
-{
-    object = nullptr;
-}
-
-void TestUI_Draw(LetoScreen_V1* screen)
-{
-    if (!object) return;
-    object->Draw(screen);
-}
-
-void TestUI_OnEvent(const AppEvent &event)
-{
-    if (!object) return;
-    object->OnEvent(event);
-}
-
-void TestUI_Loop()
-{
-    if (!object) return;
-    object->Loop();
 }

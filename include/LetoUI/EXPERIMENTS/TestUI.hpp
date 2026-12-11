@@ -11,12 +11,45 @@
 #include <LetoABI/AppEvent.h>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
-extern LETO_CORE_EXPORT void TestUI_Init();
+#include <LetoUI/Base/UI_Container.hpp>
+#include <LetoUI/Text/UI_Label.hpp>
+#include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
 
-extern LETO_CORE_EXPORT void TestUI_DeInit();
+#include <Time/Timer.hpp>
 
-extern LETO_CORE_EXPORT void TestUI_Draw(LetoScreen_V1* screen);
+NEW_LETO_UI_BEGIN
 
-extern LETO_CORE_EXPORT void TestUI_OnEvent(const AppEvent& event);
+class TestUI_Scene : public UI_Scene
+{
+protected:
+    UI_Label* label = nullptr;
+    Timer rand_timer;
 
-extern LETO_CORE_EXPORT void TestUI_Loop();
+public:
+    TestUI_Scene(ISceneManager*);
+
+    SCENE_NO_ARGS_BUILDER(TestUI_Scene)
+
+protected:
+    void ObjectDraw(LetoScreen_V1* screen) override;
+    void ObjectLoop() override;
+};
+
+class TestContainer_Scene : public UI_Scene
+{
+protected:
+    UI_Container container;
+    Timer start;
+
+public:
+    TestContainer_Scene(ISceneManager*);
+
+    SCENE_NO_ARGS_BUILDER(TestContainer_Scene)
+
+protected:
+    void ObjectDraw(LetoScreen_V1* screen) override;
+    void ObjectLoop() override;
+    bool ObjectOnEvent(const AppEvent& event) override;
+};
+
+NEW_LETO_UI_END

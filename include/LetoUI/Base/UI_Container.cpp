@@ -56,6 +56,30 @@ void UI_Container::OnNext()
     }
 }
 
+UI_Container::UI_Container(Point2_i size, UI_Object *parent, UI_ContainerType type)
+    : UI_Alignable{ size, parent },
+    prev_catcher{ this, &UI_Container::OnPrev },
+    next_catcher{ this, &UI_Container::OnNext },
+    type{ type }
+{
+    AddChild(&prev_catcher);
+    AddChild(&next_catcher);
+    if (parent) 
+        layers.init_allocator(parent->GetAllocator());
+}
+
+void UI_Container::ButtonCatchPrev(uint8_t button_id)
+{ 
+    prev_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
+    prev_catcher.SetHoldTime(200, 100);
+}
+
+void UI_Container::ButtonCatchNext(uint8_t button_id)
+{ 
+    next_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
+    next_catcher.SetHoldTime(200, 100);
+}
+
 //                 [--]
 //               [--|---]
 //            [--|---|-----]
