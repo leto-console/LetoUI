@@ -4,8 +4,7 @@
  * @author Rakhimov T.
  */
 
-#ifndef INC_INPUT_CATCHER_BUTTON_CATCHER_HPP_
-#define INC_INPUT_CATCHER_BUTTON_CATCHER_HPP_
+#pragma once
 
 #include <LetoUI/Input/IButtonCatcher.hpp>
 
@@ -61,4 +60,3 @@ protected:
 
 NEW_LETO_UI_END
 
-#endif
