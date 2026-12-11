@@ -1,0 +1,7 @@
+#include "BitmapSettingUI.hpp"
+#include "ButtonSettingUI.hpp"
+#include "CapacitySettingUI.hpp"
+#include "ListSettingUI.hpp"
+#include "SettingsContainer.hpp"
+#include "TextSettingUI.hpp"
+#include "ValueSettingUI.hpp"

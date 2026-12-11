@@ -32,7 +32,7 @@ public:
 	 */
 	void MainOnShow() override
 	{
-        //IScene::MainOnShow();
+        IScene::MainOnShow();
 	}
 
 	/**
@@ -40,7 +40,7 @@ public:
 	 */
 	void MainOnHide() override
 	{
-        //IScene::MainOnHide();
+        IScene::MainOnHide();
 	}
 
 	/**
@@ -48,7 +48,7 @@ public:
 	 */
 	void MainDraw(IScreen& screen) override
 	{
-        //IScene::MainDraw(screen);
+        IScene::MainDraw(screen);
 		UI_Object::Draw(IScreen::ToHandle(&screen));
 	}
 
@@ -57,7 +57,7 @@ public:
 	 */
 	void MainLoop() override
 	{
-        //IScene::MainLoop();
+        IScene::MainLoop();
 		UI_Object::Loop();
 	}
 
@@ -66,8 +66,9 @@ public:
 	 */
 	bool MainProcessInput(const AppEvent& event) override
 	{
-		//IScene::MainProcessInput(event)
-		return UI_Object::OnEvent(event);
+		bool b1 = IScene::MainProcessInput(event);
+		bool b2 = UI_Object::OnEvent(event);
+		return b1 || b2;
 	}
 
 

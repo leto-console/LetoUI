@@ -16,6 +16,8 @@
 #include <LetoUI/Text/UI_Label.hpp>
 #include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
 
+#include <Utils/Caller.hpp>
+
 #include <Time/Timer.hpp>
 
 NEW_LETO_UI_BEGIN
@@ -44,9 +46,9 @@ protected:
     ButtonCatcher<ISceneManager> return_catcher;
 
 public:
-    TestContainer_Scene(ISceneManager*);
+    TestContainer_Scene(ISceneManager*, CallbackCaller::callback_t);
 
-    SCENE_NO_ARGS_BUILDER(TestContainer_Scene)
+    SCENE_ONE_ARG_BUILDER(TestContainer_Scene, CallbackCaller::callback_t)
 
 protected:
     void ObjectDraw(LetoScreen_V1* screen) override;

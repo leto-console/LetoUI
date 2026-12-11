@@ -86,7 +86,7 @@ struct Caller : public ICaller
     void Call() override { }
 };
 
-TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager) 
+TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager, CallbackCaller::callback_t callback) 
     : UI_Scene{ {160, 128}, get_root(), scene_manager },
     container{ {120, 0 }, this, UI_ContainerType::Vertical },
     return_catcher{ scene_manager, &ISceneManager::Return }
@@ -104,7 +104,10 @@ TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager)
     button->InitBaseCatchers();
     container << SetupLabel(button);
 
-    container << SetupLabel(leto_new UI_Label(size, &container));
+    UI_Button<UI_Label>* button2 = leto_new UI_Button<UI_Label>(*(leto_new CallbackCaller(callback)), size, &container);
+    button2->InitBaseCatchers();
+    container << SetupLabel(button2);
+
     container << SetupLabel(leto_new UI_Label(size, &container));
     container << SetupLabel(leto_new UI_Label(size, &container));
     container << SetupLabel(leto_new UI_Label(size, &container));
