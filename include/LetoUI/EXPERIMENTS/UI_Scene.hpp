@@ -21,8 +21,8 @@ protected:
 	Object* AddObject(Args... args) = delete;
 
 public:
-    UI_Scene(Point2_i size = {}, UI_Object* parent = nullptr)
-        : IScene{ nullptr }, UI_Object{ size, parent }
+    UI_Scene(Point2_i size = {}, UI_Object* parent = nullptr, ISceneManager* manager = nullptr)
+        : IScene{ manager }, UI_Object{ size, parent }
     {
     }
 	virtual ~UI_Scene() = default;

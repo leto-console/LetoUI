@@ -12,6 +12,7 @@
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
 #include <LetoUI/Base/UI_Container.hpp>
+#include <LetoUI/Input/ButtonCatcher.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
 #include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
 
@@ -40,6 +41,7 @@ class TestContainer_Scene : public UI_Scene
 protected:
     UI_Container container;
     Timer start;
+    ButtonCatcher<ISceneManager> return_catcher;
 
 public:
     TestContainer_Scene(ISceneManager*);

@@ -86,9 +86,10 @@ struct Caller : public ICaller
     void Call() override { }
 };
 
-TestContainer_Scene::TestContainer_Scene(ISceneManager*) 
-    : UI_Scene{ {160, 128}, get_root() },
-    container{ {120, 0 }, this, UI_ContainerType::Vertical }
+TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager) 
+    : UI_Scene{ {160, 128}, get_root(), scene_manager },
+    container{ {120, 0 }, this, UI_ContainerType::Vertical },
+    return_catcher{ scene_manager, &ISceneManager::Return }
 {
     //srand(0xC1A0C1A0);
     //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
@@ -108,9 +109,11 @@ TestContainer_Scene::TestContainer_Scene(ISceneManager*)
     container << SetupLabel(leto_new UI_Label(size, &container));
     container << SetupLabel(leto_new UI_Label(size, &container));
 
-    //container.Invalidate();
     start.Start(800);
     AddChild(&container, true);
+
+    return_catcher.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
+    AddChild(&return_catcher);
 
     Enable(true);
     Show(true);
