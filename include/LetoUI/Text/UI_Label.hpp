@@ -4,8 +4,7 @@
  * @author Rakhimov T.
  */
 
-#ifndef INC_UI_TEXT_UI_LABEL_NEW_HPP_
-#define INC_UI_TEXT_UI_LABEL_NEW_HPP_
+#pragma once
 
 #include "LetoCoreExport.h"
 
@@ -13,7 +12,6 @@
 #include <Graphics/RGBColor.hpp>
 
 #include <LetoUI/Base/UI_Object.hpp>
-#include <LetoUI/Base/UI_Alignable.hpp>
 #include <LetoUI/Base/UI_Alignable.hpp>
 
 NEW_LETO_UI_BEGIN
@@ -72,5 +70,3 @@ private:
 };
 
 NEW_LETO_UI_END
-
-#endif

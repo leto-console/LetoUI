@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <Input/CatchersNew/IEncoderCatcher.hpp>
+#include <LetoUI/Input/IEncoderCatcher.hpp>
 
 NEW_LETO_UI_BEGIN
 
