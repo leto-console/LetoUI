@@ -4,8 +4,7 @@
  * @author Rakhimov T.
  */
 
-#ifndef INC_INPUT_CATCHER_ENCODER_CATCHER_HPP_
-#define INC_INPUT_CATCHER_ENCODER_CATCHER_HPP_
+#pragma once
 
 #include <Input/CatchersNew/IEncoderCatcher.hpp>
 
@@ -44,4 +43,3 @@ protected:
 
 NEW_LETO_UI_END
 
-#endif
