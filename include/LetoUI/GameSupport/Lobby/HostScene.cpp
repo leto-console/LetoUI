@@ -19,7 +19,6 @@ HostScene::HostScene(ISceneManager* game, LobbyScene* main_scene, uint8_t max_co
     label_text.SetSize({160, 10});
     label_text.SetXAlign(UI_XAlign::CENTER);
     label_text.Enable();
-    label_text.Show();
     
     int y_pos = 22;
     status_text = label_text;

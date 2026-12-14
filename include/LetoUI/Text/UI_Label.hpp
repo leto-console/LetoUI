@@ -29,8 +29,23 @@ public:
 		const LetoFont_V1* font, 
 		LetoColor_V1 text_color, 
 		LetoColor_V1 back_color = BlackColor, 
-		LetoTextStyle_V1 style = {2, 2});
+		LetoTextStyle_V1 style = {1, 1});
 	
+	/**
+	 * @brief Ужать размеры объекта до размеров текста
+	 */
+	void Shrink();
+
+	/**
+	 * @warning UI_Label не хранит в себе полноценный текст
+	 * Он хранит только указатель на строку и её размер
+	 * 
+	 * Лучшего всего подходят обычные строковые литералы,
+	 * поскольку их компилятор навсегда укладывает в rodata секцию
+	 * 
+	 * Чтобы использовать StaticText нужно гарантировать,
+	 * что он будет жить на протяжении работы UI_Label
+	 */
     void SetText(StaticTextView text);
 	StaticTextView GetText() const;
 
@@ -62,10 +77,7 @@ private:
 
 	Point2_i align_offset{};
 
-	int text_width = 0;
-	int text_height = 0;
-
-	LetoTextStyle_V1 label_style{2, 2};
+	LetoTextStyle_V1 label_style{1, 1};
 	const LetoFont_V1* label_font = nullptr;
 };
 

@@ -32,7 +32,6 @@ public:
 	UI_Alignable(Point2_i size = {}, UI_Object* parent = nullptr) 
 		: UI_Object{ size, parent }
 	{ 
-		Show();
 	}
 
 	// Установить горизонтальное выравнивание
@@ -94,8 +93,8 @@ protected:
 	bool ObjectOnEvent(const AppEvent& event) override;
 
 private:
-	UI_XAlign x_align;
-	UI_YAlign y_align;
+	UI_XAlign x_align{ UI_XAlign::LEFT };
+	UI_YAlign y_align{ UI_YAlign::TOP };
 };
 
 NEW_LETO_UI_END

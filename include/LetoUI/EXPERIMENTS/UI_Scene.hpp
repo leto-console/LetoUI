@@ -24,6 +24,7 @@ public:
     UI_Scene(Point2_i size = {}, UI_Object* parent = nullptr, ISceneManager* manager = nullptr)
         : IScene{ manager }, UI_Object{ size, parent }
     {
+		Enable();
     }
 	virtual ~UI_Scene() = default;
 

@@ -37,7 +37,7 @@ public:
 		Point2_i position, 
 		Point2_i size, 
 		ICapacity* object, 
-		const StaticText32& name, 
+		StaticTextView name, 
 		bool horizontal = true)
 		: object{ object }, horizontal{ horizontal }
 	{

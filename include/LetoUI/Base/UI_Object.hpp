@@ -74,6 +74,7 @@ public:
 		: size{ size }, parent{ parent }
 	{ 
 		if (parent) childs.init_allocator(parent->GetAllocator());
+		Show();
 	}
 	virtual ~UI_Object() = default;
 

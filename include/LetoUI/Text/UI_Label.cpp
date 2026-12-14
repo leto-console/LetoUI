@@ -24,8 +24,8 @@ void UI_Label::ObjectDraw(LetoScreen_V1 *screen)
 
 void UI_Label::RefreshAlign()
 {
-	text_width = leto::graphics::GetTextWidth(label_text, label_font, label_style);
-    text_height = leto::font::GetHeight(label_font);
+	int text_width = leto::graphics::GetTextWidth(label_text, label_font, label_style);
+    int text_height = leto::font::GetHeight(label_font);
 	
 	Rect_i text_rect{ align_offset, { text_width, text_height } };
 	Point2_i new_offset = AlignRect(text_rect);
@@ -48,6 +48,14 @@ void UI_Label::Setup(StaticTextView text, const LetoFont_V1 *font, LetoColor_V1 
     SetTextColor(text_color);
     SetBackroundColor(back_color);
     SetStyle(style);
+}
+
+void UI_Label::Shrink()
+{
+    Point2_i size;
+    size.x = leto::graphics::GetTextWidth(label_text, label_font, label_style);
+    size.y = leto::font::GetHeight(label_font);
+    SetSize(size);
 }
 
 void UI_Label::SetText(StaticTextView text)
