@@ -22,6 +22,11 @@
 
 NEW_LETO_UI_BEGIN
 
+/**
+ * @brief UI event identifiers.
+ * @note For all UI events, AppEvent::payload points to the originating
+ *       UI_Object (the object whose state changed).
+ */
 enum UI_Events
 {
 	UIE_NONE = 0,
@@ -56,7 +61,7 @@ protected:
 
 	void SendUIEvent(uint16_t event, uint32_t data = UID_ANY_DATA) 
 	{
-		OnEvent({ AE_UserInterface, event, data });
+		OnEvent({ AE_UserInterface, event, data, this });
 	}
 
 	bool IsUIEvent(const AppEvent& check_event) const 
@@ -71,7 +76,7 @@ protected:
 
 public:
 	UI_Object(Point2_i size = {}, UI_Object* parent = nullptr) 
-		: size{ size }, parent{ parent }
+		: object_rect{ {}, size }, parent{ parent }
 	{ 
 		if (parent) childs.init_allocator(parent->GetAllocator());
 		Show();
@@ -136,27 +141,34 @@ public:
 	void Unhover() 			{ Hover(false); }
 	bool IsHovered() const { return CheckFlag(UIF_HOVERED); }
 
+	Rect_i GetRect() const { return object_rect; }
+
 	void SetPosition(Point2_i pos) 
 	{ 
-		if (this->pos != pos)
+		if (object_rect.pos != pos)
 		{
-			this->pos = pos;
+			object_rect.pos = pos;
 			SendUIEvent(UIE_ON_MOVE);
 			Invalidate();
 		}
 	}
-	Point2_i GetPosition() const { return pos; }
+	Point2_i GetPosition() const { return object_rect.pos; }
 	
 	void SetSize(Point2_i size) 
 	{ 
-		if (this->size != size)
+		if (object_rect.size != size)
 		{
-			this->size = size;
+			object_rect.size = size;
 			SendUIEvent(UIE_ON_RESIZE);
 			Invalidate();
 		}
 	}
-	Point2_i GetSize() const { return size; }
+	Point2_i GetSize() const { return object_rect.size; }
+
+	bool InRect(const Rect_i& rect) const
+	{
+		return object_rect.In(rect);
+	}
 
 	/**
 	 * @brief Добавить дочерний объект
@@ -243,7 +255,7 @@ protected:
 
 private:
 	uint32_t flags{ };
-	Point2_i pos{ }, size{ };
+	Rect_i object_rect{};
 
 	UI_Object* parent{ };
 	List<UI_Object*> childs;

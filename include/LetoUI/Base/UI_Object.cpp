@@ -103,5 +103,5 @@ bool UI_Object::CheckFlag(uint8_t flag) const
 
 void UI_Object::InvalidateRect()
 {
-	InvalidateRect({pos, size});
+	InvalidateRect(object_rect);
 }

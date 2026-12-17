@@ -10,7 +10,8 @@
 
 #include <LetoUI/Base/UI_Alignable.hpp>
 #include <LetoUI/Base/UI_Object.hpp>
-#include <LetoUI/Input/ButtonCatcher.hpp>
+#include <LetoUI/Input/UI_ButtonCatcher.hpp>
+#include <LetoUI/Input/UI_EncoderCatcher.hpp>
 
 #include <Input/SystemInputID.hpp>
 
@@ -35,6 +36,10 @@ public:
 	
 	void ButtonCatchPrev(uint8_t button_id);
 	void ButtonCatchNext(uint8_t button_id);
+	void EncoderCatch(uint8_t encoder_id);
+
+	void SetMargin(int margin);
+	int GetMargin() const { return margin; }
 
 	void AddLayer(UI_Object* layer)
 	{
@@ -60,7 +65,8 @@ public:
 	}
 
 protected:
-	ButtonCatcher<UI_Container> prev_catcher, next_catcher;
+	UI_ButtonCatcher<UI_Container> prev_catcher, next_catcher;
+	UI_EncoderCatcher<UI_Container> enc_catcher;
 	
 	uint32_t layer_idx = 0;
 	UI_Object* layer_ptr = nullptr;	
@@ -112,12 +118,13 @@ protected:
 	void ObjectLoop() override;
 	
 	void OnPrev();
-	
 	void OnNext();
+	void OnRotate(bool left);
 	
 private:
 	UI_ContainerType type;
 	List<UI_Object*> layers;
+	int begin_idx{ -1 };
 	uint32_t margin{ 2 };
 };
 

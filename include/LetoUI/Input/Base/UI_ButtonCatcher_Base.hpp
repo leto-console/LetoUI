@@ -1,5 +1,5 @@
 /**
- * @file IButtonCatcher.hpp
+ * @file UI_ButtonCatcher_Base.hpp
  * @date Jul 24, 2026
  * @author Rakhimov T.
  */
@@ -27,10 +27,10 @@ enum ButtonCatcherMode : uint16_t
     BCM_HOLD_MULTIPLY    = (1 << 5),    ///< Callback on hold multiply 
 };
 
-class LETO_CORE_EXPORT IButtonCatcher : public UI_Object
+class LETO_CORE_EXPORT UI_ButtonCatcher_Base : public UI_Object
 {    
 public:
-    IButtonCatcher() = default;
+    UI_ButtonCatcher_Base() = default;
 
     virtual void Callback(uint16_t mode) = 0;
 

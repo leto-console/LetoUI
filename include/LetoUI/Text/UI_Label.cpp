@@ -3,23 +3,22 @@
 #include <LetoFunctions/Draw.hpp>
 #include <LetoFunctions/Font.hpp>
 
-#include <LetoUI/Base/UI_Themes.hpp>
-
 #include <cstring>
 
 NEW_LETO_UI_USING
 
 void UI_Label::ObjectDraw(LetoScreen_V1 *screen)
 {
-    Point2_i _draw_pos = GetPosition() + align_offset;
+    Point2_i text_pos = GetTextPosition();
+    LetoColor_V1 text_clr = GetTextColor();
+    LetoColor_V1 back_clr = GetBackroundColor();
 
-    LetoColor_V1 text_clr = label_inverse ? label_background_color : label_text_color;
-    LetoColor_V1 back_clr = label_inverse ? label_text_color : label_background_color;
+    leto::graphics::DrawString(screen, text_pos, label_text, label_font, text_clr, back_clr, label_style);
+}
 
-    leto::graphics::DrawString(screen, _draw_pos, label_text, label_font, text_clr, back_clr, label_style);
-
-    if (BaseDrawSelection(screen, *this)) return;
-    if (BaseDrawHover(screen, *this)) return;
+Point2_i UI_Label::GetTextPosition() const
+{
+    return GetPosition() + align_offset;
 }
 
 void UI_Label::RefreshAlign()
@@ -99,7 +98,7 @@ void UI_Label::SetTextColor(LetoColor_V1 color)
 
 LetoColor_V1 UI_Label::GetTextColor() const
 {
-    return label_text_color;
+    return label_inverse ? label_background_color : label_text_color;
 }
 
 void UI_Label::SetBackroundColor(LetoColor_V1 color)
@@ -113,7 +112,7 @@ void UI_Label::SetBackroundColor(LetoColor_V1 color)
 
 LetoColor_V1 UI_Label::GetBackroundColor() const
 {
-    return label_background_color;
+    return label_inverse ? label_text_color : label_background_color;
 }
 
 void UI_Label::SetColorInverse(bool inverse)

@@ -66,6 +66,7 @@ public:
 protected:
 	void ObjectDraw(LetoScreen_V1* screen) override;
 
+	Point2_i GetTextPosition() const;
 	void RefreshAlign() override;
 
 private:

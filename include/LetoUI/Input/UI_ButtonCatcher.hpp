@@ -1,30 +1,30 @@
 /**
- * @file ButtonCatcher.hpp
+ * @file UI_ButtonCatcher.hpp
  * @date Jul 24, 2026
  * @author Rakhimov T.
  */
 
 #pragma once
 
-#include <LetoUI/Input/IButtonCatcher.hpp>
+#include <LetoUI/Input/Base/UI_ButtonCatcher_Base.hpp>
 
 NEW_LETO_UI_BEGIN
 
 template <typename Class>
-class ButtonCatcher : public IButtonCatcher
+class UI_ButtonCatcher : public UI_ButtonCatcher_Base
 {    
 public:
     using OnCatchFunc = void(Class::*)();
     using OnCatchModeFunc = void(Class::*)(uint16_t);
 
-    ButtonCatcher() = default;
+    UI_ButtonCatcher() = default;
 
-    ButtonCatcher(Class* instance, OnCatchFunc callback)
+    UI_ButtonCatcher(Class* instance, OnCatchFunc callback)
     {
     	InitInstance(instance, callback);
     }
 
-    ButtonCatcher(Class* instance, OnCatchModeFunc callback)
+    UI_ButtonCatcher(Class* instance, OnCatchModeFunc callback)
     {
     	InitInstance(instance, callback);
     }

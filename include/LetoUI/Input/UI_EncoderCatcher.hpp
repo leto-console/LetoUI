@@ -1,24 +1,24 @@
 /**
- * @file EncoderCatcher.hpp
+ * @file UI_EncoderCatcher.hpp
  * @date Jul 24, 2026
  * @author Rakhimov T.
  */
 
 #pragma once
 
-#include <LetoUI/Input/IEncoderCatcher.hpp>
+#include <LetoUI/Input/Base/UI_EncoderCatcher_Base.hpp>
 
 NEW_LETO_UI_BEGIN
 
 template <typename Class>
-class EncoderCatcher : public IEncoderCatcher
+class UI_EncoderCatcher : public UI_EncoderCatcher_Base
 {    
 public:
     using OnCatchFunc = void(Class::*)(bool);
 
-    EncoderCatcher() = default;
+    UI_EncoderCatcher() = default;
 
-    EncoderCatcher(Class* instance, OnCatchFunc callback)
+    UI_EncoderCatcher(Class* instance, OnCatchFunc callback)
     {
     	InitInstance(instance, callback);
     }

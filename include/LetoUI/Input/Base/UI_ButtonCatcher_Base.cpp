@@ -1,30 +1,30 @@
-#include "IButtonCatcher.hpp"
+#include "UI_ButtonCatcher_Base.hpp"
 
 #include <Input/ButtonEvent.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
 NEW_LETO_UI_USING
 
-void IButtonCatcher::Reset()
+void UI_ButtonCatcher_Base::Reset()
 {
     multiplied = pressed = holded = false;
     last_click_ms = 0;
     memset(button_pressed, 0, sizeof(button_pressed));
 }
 
-void IButtonCatcher::Catch(uint8_t _button_id, uint16_t _mode)
+void UI_ButtonCatcher_Base::Catch(uint8_t _button_id, uint16_t _mode)
 { 
     button_id.Push(_button_id);
     this->mode = _mode;
 }
 
-void IButtonCatcher::SetHoldTime(uint32_t _hold_ms, uint32_t _multiply_ms)
+void UI_ButtonCatcher_Base::SetHoldTime(uint32_t _hold_ms, uint32_t _multiply_ms)
 {
     this->hold_ms = _hold_ms;
     this->multiply_ms = _multiply_ms;
 }
 
-void IButtonCatcher::ObjectLoop()
+void UI_ButtonCatcher_Base::ObjectLoop()
 {
     if (!pressed) return;
 
@@ -67,7 +67,7 @@ void IButtonCatcher::ObjectLoop()
     }
 }
 
-bool IButtonCatcher::ObjectOnEvent(const AppEvent &event)
+bool UI_ButtonCatcher_Base::ObjectOnEvent(const AppEvent &event)
 {
     uint8_t button_idx{};
     if (event.source != AE_Button ||
@@ -107,7 +107,7 @@ bool IButtonCatcher::ObjectOnEvent(const AppEvent &event)
     return false;
 }
 
-bool IButtonCatcher::GetIdxByID(uint8_t& out_idx, uint32_t id) const
+bool UI_ButtonCatcher_Base::GetIdxByID(uint8_t& out_idx, uint32_t id) const
 {
     for (uint8_t idx = 0; idx < button_id.size(); ++idx)
     {

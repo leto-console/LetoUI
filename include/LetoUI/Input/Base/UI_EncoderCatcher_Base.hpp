@@ -1,5 +1,5 @@
 /**
- * @file IEncoderCatcher.hpp
+ * @file UI_EncoderCatcher_Base.hpp
  * @date Jul 24, 2026
  * @author Rakhimov T.
  */
@@ -22,10 +22,10 @@ enum EncoderCatcherMode : uint16_t
     ECM_STEP_HOLD       = (1 << 1),    ///< Callback on deviation from zero
 };
 
-class LETO_CORE_EXPORT IEncoderCatcher : public UI_Object
+class LETO_CORE_EXPORT UI_EncoderCatcher_Base : public UI_Object
 {    
 public:
-    IEncoderCatcher() = default;
+    UI_EncoderCatcher_Base() = default;
 
     virtual void Callback(bool left) = 0;
 

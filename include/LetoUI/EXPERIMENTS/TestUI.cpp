@@ -2,7 +2,7 @@
 
 #include <LetoUI/Base/UI_Object.hpp>
 #include <LetoUI/Base/UI_Root.hpp>
-#include <LetoUI/Base/UI_Button.hpp>
+#include <LetoUI/Input/UI_LabelButton.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
 
 #include <Input/EncoderEvent.hpp>
@@ -34,6 +34,14 @@ static UI_Label* SetupLabel(UI_Label* label)
         "Как дела?",
         "Hello!",
         "How are you?",
+        "МЕНЮ",
+        "Меню",
+        "Игровой центр",
+        "ИГРОВОЙ ЦЕНТР",
+        "GAME CENTER",
+        "Game Center",
+        "Настройки",
+        "НАСТРОЙКИ",
     };
 
     int rand_txt = Random<int>(0, sizeof(texts)/sizeof(*texts));
@@ -58,8 +66,10 @@ static UI_Label* SetupLabel(UI_Label* label)
     };
     
     int rand_clr = Random<int>(0, sizeof(pairs)/sizeof(*pairs));
-    label->SetTextColor(pairs[rand_clr].m);
-    label->SetBackroundColor(pairs[rand_clr].b);
+    //label->SetTextColor(pairs[rand_clr].m);
+    //label->SetBackroundColor(pairs[rand_clr].b);
+    label->SetTextColor(WhiteColor);
+    label->SetBackroundColor(GreenColor);
     //if (rand_clr % 2 == 0)
     //    label->Select(true);
     //IButtonCatcher* catcher = leto_new ButtonCatcher<UI_Object>(label, &UI_Object::Select);
@@ -95,22 +105,25 @@ TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager, CallbackC
     //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
     container.InitBaseCatchers();
     container.SetPosition({20, 10});
-    container.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
+    container.SetAlign(UI_XAlign::CENTER, UI_YAlign::TOP);
     container.Select(true);
 
-    const Point2_i size{110, 20};
+    const Point2_i size{110, 16};
 
-    UI_Button<UI_Label>* button = leto_new UI_Button<UI_Label>(*(leto_new Caller), size, &container);
+    UI_LabelButton* button = leto_new UI_LabelButton(size, &container, leto_new Caller);
     button->InitBaseCatchers();
     container << SetupLabel(button);
 
-    UI_Button<UI_Label>* button2 = leto_new UI_Button<UI_Label>(*(leto_new CallbackCaller(callback)), size, &container);
-    button2->InitBaseCatchers();
-    container << SetupLabel(button2);
+    button = leto_new UI_LabelButton(size, &container, leto_new CallbackCaller(callback));
+    button->InitBaseCatchers();
+    container << SetupLabel(button);
 
-    container << SetupLabel(leto_new UI_Label(size, &container));
-    container << SetupLabel(leto_new UI_Label(size, &container));
-    container << SetupLabel(leto_new UI_Label(size, &container));
+    for (int i = 0; i < 5; ++i)
+    {
+        button = leto_new UI_LabelButton(size, &container);
+        button->InitBaseCatchers();
+        container << SetupLabel(button);
+    }
 
     start.Start(800);
     AddChild(&container, true);
