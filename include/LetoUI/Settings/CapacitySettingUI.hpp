@@ -9,6 +9,7 @@
 
 #include <LetoUI/Settings/ISettingUI.hpp>
 #include <Data/ICapacity.hpp>
+#include <cstdio>
 
 enum class CapacitySettingsStyle : uint8_t
 {
