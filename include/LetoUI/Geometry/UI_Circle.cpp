@@ -35,7 +35,7 @@ void UI_Circle::SetOutline(int outline)
     }
 }
 
-void UI_Circle::SetColor(LetoColor_V1 color)
+void UI_Circle::SetMainColor(LetoColor_V1 color)
 {
     if (memcmp(&this->color, &color, sizeof(LetoColor_V1)) != 0)
     {

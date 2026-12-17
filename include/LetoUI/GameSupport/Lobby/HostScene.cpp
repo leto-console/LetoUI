@@ -31,7 +31,7 @@ HostScene::HostScene(ISceneManager* game, LobbyScene* main_scene, uint8_t max_co
     {
         int32_t x_ready = 10;
 
-        members_ready[i].SetRadius(2);
+        members_ready[i].SetSize({2, 2});
         members_ready[i].SetMainColor(GreenColor);
         members_ready[i].SetPosition({x_ready, y_pos + 3});
         members_ready[i].Enable();
@@ -87,7 +87,7 @@ void HostScene::Draw(IScreen &screen)
     for (UI_Label& label : members_text)
         label.Draw(scrn);
     for (UI_Circle& circle : members_ready)
-        circle.MainDraw(screen);
+        circle.Draw(scrn);
 
     if (opened)
     {

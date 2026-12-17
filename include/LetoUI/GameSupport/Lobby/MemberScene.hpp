@@ -9,13 +9,13 @@
 
 #include "LetoCoreExport.h"
 
-#include <UI/Geometry/UI_Circle.hpp>
 #include <UI/Menu/ParamMenu.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
 #include <SceneManager/ISceneManager.hpp>
 
 #include <LetoUI/GameSupport/Lobby/HostScene.hpp>
+#include <LetoUI/Geometry/UI_Circle.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
 
 NEW_LETO_UI_USING
