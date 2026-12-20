@@ -1,8 +1,8 @@
 #include "UI_Circle.hpp"
 
-NEW_LETO_UI_USING
-
 #include <cstring>
+
+NEW_LETO_UI_USING
 
 UI_Circle::UI_Circle(Point2_i size, UI_Object *parent, int outline)
     : UI_Object{ size, parent }, outline{ outline }

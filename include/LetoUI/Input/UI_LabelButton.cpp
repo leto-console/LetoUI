@@ -8,6 +8,13 @@ UI_LabelButton::UI_LabelButton(Point2_i size, UI_Object *parent, ICaller *caller
     UI_Object::AddChild(&catcher, true);
 }
 
+UI_LabelButton::UI_LabelButton(const UI_LabelButton& other)
+    : UI_Label{ other }, catcher{ this, &UI_LabelButton::ButtonEvent }, caller{ other.caller }
+{
+    GetChilds().clear();
+    UI_Object::AddChild(&catcher, true);
+}
+
 void UI_LabelButton::ObjectDraw(LetoScreen_V1 *screen)
 {
     int32_t x = GetPosition().x;

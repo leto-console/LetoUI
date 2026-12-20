@@ -8,6 +8,7 @@
 
 #include <type_traits>
 
+#include <LetoUI/Base/UI_Clonable.hpp>
 #include <LetoUI/Base/UI_Object.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
 #include <LetoUI/Input/UI_ButtonCatcher.hpp>
@@ -22,10 +23,11 @@
 
 NEW_LETO_UI_BEGIN
 
-class UI_LabelButton : public UI_Label
+class UI_LabelButton : public UI_Label, public UI_Clonable<UI_LabelButton>
 {
 public:
 	UI_LabelButton(Point2_i size = {}, UI_Object* parent = nullptr, ICaller* caller = nullptr);
+    UI_LabelButton(const UI_LabelButton& button);
     
     void InitBaseCatchers()
     {

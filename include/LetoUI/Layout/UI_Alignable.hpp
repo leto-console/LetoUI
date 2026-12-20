@@ -1,12 +1,12 @@
 /**
- * @file UI_Align.hpp
+ * @file UI_Alignable.hpp
  * @date Nov 17, 2026
  * @author Rakhimov T.
  */
 
 #pragma once
 
-#include <cstdint>
+#include "LetoUIExport.h"
 
 #include <LetoUI/Base/UI_Object.hpp>
 
@@ -26,7 +26,7 @@ enum class UI_YAlign : uint8_t
     BOTTOM,     // Выравнивание по нижнему краю
 };
 
-class UI_Alignable : public UI_Object
+class LETO_UI_EXPORT UI_Alignable : public UI_Object
 {
 public:
 	UI_Alignable(Point2_i size = {}, UI_Object* parent = nullptr) 

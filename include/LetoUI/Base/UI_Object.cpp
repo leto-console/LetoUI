@@ -60,7 +60,7 @@ bool UI_Object::OnEventChilds(const AppEvent &event)
         child_event.data |= UID_FROM_PARENT;
     }  
 
-    for (UI_Object* child : childs)
+    for (UI_Object* child : childs.reversed())
     {
         if (child->OnEvent(child_event)) 
             return true;

@@ -6,18 +6,18 @@
 
 #pragma once
 
-#include "LetoCoreExport.h"
+#include "LetoUIExport.h"
 
 #include <Data/StaticTextView.hpp>
 #include <Graphics/RGBColor.hpp>
 
 #include <LetoUI/Base/UI_Object.hpp>
-#include <LetoUI/Base/UI_Alignable.hpp>
+#include <LetoUI/Layout/UI_Alignable.hpp>
 
 NEW_LETO_UI_BEGIN
 
 /// @brief Text label UI element
-class LETO_CORE_EXPORT UI_Label : public UI_Alignable
+class LETO_UI_EXPORT UI_Label : public UI_Alignable
 {
 public:
 	UI_Label(Point2_i size = {}, UI_Object* object = nullptr) 

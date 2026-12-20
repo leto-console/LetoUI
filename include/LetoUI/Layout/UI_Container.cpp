@@ -29,18 +29,20 @@ void UI_Container::ObjectDraw(LetoScreen_V1 *screen)
 }
 
 bool UI_Container::ObjectOnEvent(const AppEvent &event)
-{            
-    UI_Alignable::ObjectOnEvent(event);
-
+{
     if (IsUIEvent(event))
     {
-        if (IsUIEvent(event, UIE_ON_SELECT))
-            UpdateLayer();
+        UI_Alignable::ObjectOnEvent(event);
+
         if (event.data & UID_FROM_CHILD) 
             return false;
     }
 
-    return layer_ptr && layer_ptr->OnEvent(event);
+    for (UI_Object* layer : layers.reversed())
+        if (layer->OnEvent(event))
+            return true;
+    
+    return false;
 }
 
 void UI_Container::ObjectLoop()
@@ -51,71 +53,11 @@ void UI_Container::ObjectLoop()
         layer->Loop();
 }
 
-void UI_Container::OnPrev()
+UI_Container::UI_Container(Point2_i size, UI_Object *parent, UI_OrientationType type)
+    : UI_Alignable{ size, parent }, type{ type }
 {
-    if (layer_ptr && layer_ptr->IsSelected()) return;
-    if (layer_idx > 0)
-    {
-        --layer_idx;
-        UpdateLayer();
-        while (begin_idx > 0 && layer_ptr && !layer_ptr->InRect(GetRect()))
-        {
-            --begin_idx;
-            RefreshAlign();
-        }
-    }
-}
-
-void UI_Container::OnNext()
-{
-    if (layer_ptr && layer_ptr->IsSelected()) return;
-    if (layer_idx + 1 < layers.size())
-    {
-        ++layer_idx;
-        UpdateLayer();
-        while (begin_idx + 1 < layers.size() && layer_ptr && !layer_ptr->InRect(GetRect()))
-        {
-            ++begin_idx;
-            RefreshAlign();
-        }
-    }
-}
-
-void UI_Container::OnRotate(bool left)
-{
-    if (left)   OnPrev();
-    else        OnNext();
-}
-
-UI_Container::UI_Container(Point2_i size, UI_Object *parent, UI_ContainerType type)
-    : UI_Alignable{ size, parent },
-    prev_catcher{ this, &UI_Container::OnPrev },
-    next_catcher{ this, &UI_Container::OnNext },
-    enc_catcher{ this, &UI_Container::OnRotate },
-    type{ type }
-{
-    AddChild(&prev_catcher);
-    AddChild(&next_catcher);
-    AddChild(&enc_catcher);
     if (parent) 
         layers.init_allocator(parent->GetAllocator());
-}
-
-void UI_Container::ButtonCatchPrev(uint8_t button_id)
-{ 
-    prev_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
-    prev_catcher.SetHoldTime(200, 100);
-}
-
-void UI_Container::ButtonCatchNext(uint8_t button_id)
-{ 
-    next_catcher.Catch(button_id, BCM_SINGLE_PRESS | BCM_HOLD_REPETITION);
-    next_catcher.SetHoldTime(200, 100);
-}
-
-void UI_Container::EncoderCatch(uint8_t encoder_id)
-{
-    enc_catcher.Catch(encoder_id, ECM_ROTATE);
 }
 
 void UI_Container::SetMargin(int margin)
@@ -127,6 +69,17 @@ void UI_Container::SetMargin(int margin)
     }
 }
 
+void UI_Container::GetLength(int& before, int& after) const
+{
+    before = 0;
+    for (const UI_Object* layer : layers)
+    {
+        if (!layer->IsVisible()) continue;
+        after += GetAxis(layer->GetSize());
+        after += margin;
+    }
+}
+
 //                 [--]
 //               [--|---]
 //            [--|---|-----]
@@ -135,20 +88,8 @@ void UI_Container::RefreshAlign()
     // Пересобрать сетку (при изменении выравнивания или ещё чего-нибудь)
     int length_before = 0;
     int length_after = 0;
-    int cnt = (begin_idx == -1) ? 0 : begin_idx;
-    for (const UI_Object* layer : layers)
-    {
-        if (!layer->IsVisible()) continue;
-        if (cnt > 0) 
-        {
-            length_before += GetAxis(layer->GetSize());
-            length_before += margin;
-            cnt--;
-            continue; 
-        }
-        length_after += GetAxis(layer->GetSize());
-        length_after += margin;
-    }
+
+    GetLength(length_before, length_after);
 
     Point2_i align_offset{};
     switch (GetContainerAlign())
@@ -194,20 +135,4 @@ void UI_Container::RefreshAlign()
     }
 
     Invalidate();
-}
-
-void UI_Container::UpdateLayer()
-{		
-    for (UI_Object* layer : layers)
-        layer->Hover(false);
-            
-    if (IsSelected() && layers.get(layer_idx, layer_ptr)) 
-    {
-        if (begin_idx == -1) begin_idx = layer_idx;
-        layer_ptr->Hover(true);
-    }
-    else
-    {
-        layer_ptr = nullptr;
-    }
 }

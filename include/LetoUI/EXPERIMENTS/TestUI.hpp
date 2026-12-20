@@ -11,10 +11,10 @@
 #include <LetoABI/AppEvent.h>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
-#include <LetoUI/Base/UI_Container.hpp>
 #include <LetoUI/Input/UI_ButtonCatcher.hpp>
 #include <LetoUI/Text/UI_Label.hpp>
-#include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
+#include <LetoUI/Layout/UI_Scene.hpp>
+#include <LetoUI/Menu/UI_Menu.hpp>
 
 #include <Utils/Caller.hpp>
 
@@ -38,17 +38,17 @@ protected:
     void ObjectLoop() override;
 };
 
-class TestContainer_Scene : public UI_Scene
+class TestMenu_Scene : public UI_Scene
 {
 protected:
-    UI_Container container;
+    UI_Menu menu;
     Timer start;
     UI_ButtonCatcher<ISceneManager> return_catcher;
 
 public:
-    TestContainer_Scene(ISceneManager*, CallbackCaller::callback_t);
+    TestMenu_Scene(ISceneManager*, CallbackCaller::callback_t);
 
-    SCENE_ONE_ARG_BUILDER(TestContainer_Scene, CallbackCaller::callback_t)
+    SCENE_ONE_ARG_BUILDER(TestMenu_Scene, CallbackCaller::callback_t)
 
 protected:
     void ObjectDraw(LetoScreen_V1* screen) override;
