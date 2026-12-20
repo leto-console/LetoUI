@@ -81,7 +81,7 @@ public:
 	 * 
 	 * @return Новая позиция выровненного прямоугольника
 	 */
-	Point2_i AlignRect(Rect_i rect);
+	Point2_i AlignRect(Rect_i rect) const;
 
 protected:
 

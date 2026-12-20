@@ -38,8 +38,16 @@ void UI_LabelButton::ObjectDraw(LetoScreen_V1 *screen)
     }
 
     leto_api_v1->Graphics->DrawRoundRect(screen, x, y, width, height, 6, 0, back_clr );
-    leto::graphics::DrawString(screen, GetTextPosition(), 
-        GetText(), GetFont(), text_clr, TransparentColor, GetStyle());
+
+    StaticTextViewIterator iter = GetText();
+    Point2_i text_pos{};
+    int line{};
+    StaticTextView text;
+
+    while(GetTextLine(iter, text_pos, line, text))
+    {
+        leto::graphics::DrawString(screen, GetPosition() + text_pos + GetTextAligning(), text, GetFont(), text_clr, TransparentColor, GetStyle());
+    }
     leto_api_v1->Graphics->DrawRoundRect(screen, x, y, width, height, 6, 1, bound_clr );
 }
 
