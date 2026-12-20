@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "LetoUIExport.h"
+
 #include <cstdint>
 
 #include <Data/Point2.hpp>
@@ -48,7 +50,7 @@ enum UI_DataFlag
 	UID_TRUE 		= (1u << 3),		///< UI data `true`
 };
 
-class UI_Object
+class LETO_UI_EXPORT UI_Object
 {
 protected:
 	enum
@@ -72,6 +74,12 @@ protected:
 	bool IsUIEvent(const AppEvent& check_event, uint16_t event_id, uint32_t event_data = UID_ANY_DATA) const
 	{
 		return IsUIEvent(check_event) && check_event.id == event_id && (check_event.data & event_data) == event_data;
+	}
+
+	bool IsUIEventOwn(const AppEvent& check_event, uint16_t event_id, uint32_t event_data = UID_ANY_DATA) const
+	{
+		return IsUIEvent(check_event, event_id, event_data) &&
+			(check_event.data & (UID_FROM_PARENT | UID_FROM_CHILD)) == 0;
 	}
 
 public:
@@ -170,32 +178,6 @@ public:
 		return object_rect.In(rect);
 	}
 
-	/**
-	 * @brief Добавить дочерний объект
-	 * @note Добавленный объект будет отрисован на самом переднем плане
-	 */
-	UI_Object& AddChild(UI_Object* child, bool enable = false)
-	{
-		if (!child || (child->GetParent() && child->GetParent() != this))
-			return *this;
-		if (enable) child->Enable(true);
-		childs.push_back(child);
-		Invalidate();
-		return *this;
-	}
-	
-	/**
-	 * @brief Удалить дочерний объект
-	 */
-	UI_Object& RemoveChild(UI_Object* child)
-	{
-		if (!child || (child->GetParent() && child->GetParent() != this)) 
-			return *this;
-		childs.remove(child);
-		Invalidate();
-		return *this;
-	}
-
 	List<UI_Object*>& GetChilds()
 	{
 		return childs;
@@ -236,6 +218,32 @@ protected:
 	virtual void ObjectLoop() { };
 	virtual bool ObjectOnEvent(const AppEvent& event) { (void)event; return false; };
 	
+	/**
+	 * @brief Добавить дочерний объект
+	 * @note Добавленный объект будет отрисован на самом переднем плане
+	 */
+	UI_Object& AddChild(UI_Object* child, bool enable = false)
+	{
+		if (!child || (child->GetParent() && child->GetParent() != this))
+			return *this;
+		if (enable) child->Enable(true);
+		childs.push_back(child);
+		Invalidate();
+		return *this;
+	}
+	
+	/**
+	 * @brief Удалить дочерний объект
+	 */
+	UI_Object& RemoveChild(UI_Object* child)
+	{
+		if (!child || (child->GetParent() && child->GetParent() != this)) 
+			return *this;
+		childs.remove(child);
+		Invalidate();
+		return *this;
+	}
+
 	/**
 	 * @brief Обработка событий дочерними объектами
 	 */

@@ -96,72 +96,116 @@ struct Caller : public ICaller
     void Call() override { }
 };
 
-TestContainer_Scene::TestContainer_Scene(ISceneManager* scene_manager, CallbackCaller::callback_t callback) 
+#include <LetoUI/Menu/UI_Dialog.hpp>
+
+TestMenu_Scene::TestMenu_Scene(ISceneManager* scene_manager, CallbackCaller::callback_t callback) 
     : UI_Scene{ {160, 128}, get_root(), scene_manager },
-    container{ {120, 0 }, this, UI_ContainerType::Vertical },
+    menu{ {120, 0 }, this, UI_OrientationType::Vertical },
     return_catcher{ scene_manager, &ISceneManager::Return }
 {
+    AddChild(&menu, true);
+    AddChild(&return_catcher);
+    return_catcher.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
+
+    UI_Dialog* dialog = leto_new UI_Dialog{{100, 80}, this};
+    AddChild(dialog);
+    dialog->SetPosition({30, 20});
+    dialog->SetMessage("Hello", 20);
+
+    UI_LabelButton* button = leto_new UI_LabelButton({}, &dialog->Menu(), leto_new UI_DialogChanger{dialog, false});
+    button->InitBaseCatchers();
+    SetupLabel(button);
+    button->SetText("ЗАКРЫТЬ");
+    button->SetTextColor(GreenColor);
+    button->SetBackroundColor(IndigoColor);
+    button->SetFont(leto_api_v1->Font->FindFont(6, LFT_V1_BASE_NORMAL));
+    button->Shrink();
+    button->SetSize(button->GetSize() + Point2_i{10, 5});
+    dialog->Menu().AddLayer(button);
+    dialog->Menu().SetMargin(1);
+
+    button = button->Clone();
+    //button->InitBaseCatchers();
+    button->SetText("НЕТ");
+    button->Shrink();
+    button->SetSize(button->GetSize() + Point2_i{10, 5});
+    dialog->Menu().AddLayer(button);
+
+    button = button->Clone();
+    button->SetText("ДА");
+    button->Shrink();
+    button->SetSize(button->GetSize() + Point2_i{10, 5});
+    dialog->Menu().AddLayer(button);
+
+    button = button->Clone();
+    button->SetText("ХЗ");
+    button->Shrink();
+    button->SetSize(button->GetSize() + Point2_i{10, 5});
+    dialog->Menu().AddLayer(button);
+
     //srand(0xC1A0C1A0);
-    //container = leto_new UI_Container(UI_ContainerType::Vertical, {40, 128}, *this);
-    container.InitBaseCatchers();
-    container.SetPosition({20, 10});
-    container.SetAlign(UI_XAlign::CENTER, UI_YAlign::TOP);
-    container.Select(true);
+    //menu = leto_new UI_Container(UI_OrientationType::Vertical, {40, 128}, *this);
+    menu.InitBaseCatchers();
+    menu.SetPosition({20, 10});
+    menu.SetAlign(UI_XAlign::CENTER, UI_YAlign::TOP);
+    menu.Select(true);
 
     const Point2_i size{110, 16};
 
-    UI_LabelButton* button = leto_new UI_LabelButton(size, &container, leto_new Caller);
+    button = leto_new UI_LabelButton(size, &menu, leto_new Caller);
     button->InitBaseCatchers();
-    container << SetupLabel(button);
+    menu << SetupLabel(button);
 
-    button = leto_new UI_LabelButton(size, &container, leto_new CallbackCaller(callback));
+    button = leto_new UI_LabelButton(size, &menu, leto_new CallbackCaller(callback));
     button->InitBaseCatchers();
-    container << SetupLabel(button);
+    menu << SetupLabel(button);
+
+    button = leto_new UI_LabelButton(size, &menu, leto_new UI_DialogChanger{dialog, true});
+    button->InitBaseCatchers();
+    SetupLabel(button);
+    button->SetText("DIALOG");
+    menu << button;
 
     for (int i = 0; i < 5; ++i)
     {
-        button = leto_new UI_LabelButton(size, &container);
+        button = leto_new UI_LabelButton(size, &menu);
         button->InitBaseCatchers();
-        container << SetupLabel(button);
+        menu << SetupLabel(button);
     }
 
     start.Start(800);
-    AddChild(&container, true);
-
-    return_catcher.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
-    AddChild(&return_catcher);
 
     Enable(true);
     Show(true);
 }
 
-void TestContainer_Scene::ObjectDraw(LetoScreen_V1* screen)
+void TestMenu_Scene::ObjectDraw(LetoScreen_V1* screen)
 {
 }
 
-void TestContainer_Scene::ObjectLoop()
+void TestMenu_Scene::ObjectLoop()
 {
     if (!start.Expired(false))
     {
-        Point2_i size = container.GetSize();
+        Point2_i size = menu.GetSize();
         size.y = start.GetProgress() * 108;
-        container.SetSize(size);
+        menu.SetSize(size);
     }
 }
 
-bool TestContainer_Scene::ObjectOnEvent(const AppEvent& event)
+bool TestMenu_Scene::ObjectOnEvent(const AppEvent& event)
 {
     if (EncoderEvent::IsTurnedLeft(event))
     {
-        Point2_i size = container.GetSize();
+        Point2_i size = menu.GetSize();
         size.x--;
-        container.SetSize(size);
+        menu.SetSize(size);
         return true;
     }
     else if (EncoderEvent::IsTurnedRight(event))
     {
         UI_Object* cur_obj;
-        if (container.GetCurrentLayer(cur_obj))
+        if (menu.GetCurrentLayer(cur_obj))
         {
             Point2_i size = cur_obj->GetSize();
             size.y++;

@@ -6,56 +6,43 @@
 
 #pragma once
 
+#include "LetoUIExport.h"
+
 #include <LetoAPI_V1/LetoAPI_V1.h>
 
-#include <LetoUI/Base/UI_Alignable.hpp>
 #include <LetoUI/Base/UI_Object.hpp>
 #include <LetoUI/Input/UI_ButtonCatcher.hpp>
 #include <LetoUI/Input/UI_EncoderCatcher.hpp>
+#include <LetoUI/Layout/UI_Alignable.hpp>
 
 #include <Input/SystemInputID.hpp>
 
 NEW_LETO_UI_BEGIN
 
-enum class UI_ContainerType
+enum class UI_OrientationType
 {
-	Vertical = 1,	///< Align to begin of layer
-	Horizontal,		///< Align to center of layer
+	Vertical = 1,
+	Horizontal,
 };
 
-class UI_Container : public UI_Alignable
+class LETO_UI_EXPORT UI_Container : public UI_Alignable
 {
 public:
-	UI_Container(Point2_i size, UI_Object* parent, UI_ContainerType type);
-
-	void InitBaseCatchers()
-	{
-		ButtonCatchPrev(type == UI_ContainerType::Horizontal ? SYSTEM_BTN_LEFT : SYSTEM_BTN_UP);
-		ButtonCatchNext(type == UI_ContainerType::Horizontal ? SYSTEM_BTN_RIGHT : SYSTEM_BTN_DOWN);
-	}
-	
-	void ButtonCatchPrev(uint8_t button_id);
-	void ButtonCatchNext(uint8_t button_id);
-	void EncoderCatch(uint8_t encoder_id);
+	UI_Container(Point2_i size, UI_Object* parent, UI_OrientationType type);
 
 	void SetMargin(int margin);
 	int GetMargin() const { return margin; }
 
-	void AddLayer(UI_Object* layer)
+	UI_OrientationType GetOrientationType() const { return type; }
+
+	void AddLayer(UI_Object* layer, bool enable = false)
 	{
 		if (!layer || (layer->GetParent() && layer->GetParent() != this)) 
 			return;
+		if (enable) layer->Enable();
 		layers.push_back(layer);
 		RefreshAlign();
-		UpdateLayer();
 		Invalidate();
-	}
-
-	bool GetCurrentLayer(UI_Object*& layer)
-	{
-		if (layers.empty()) return false;
-		layer = layer_ptr;
-		return true;
 	}
 	
 	UI_Container& operator<<(UI_Object* layer)
@@ -64,13 +51,17 @@ public:
         return *this;
 	}
 
-protected:
-	UI_ButtonCatcher<UI_Container> prev_catcher, next_catcher;
-	UI_EncoderCatcher<UI_Container> enc_catcher;
-	
-	uint32_t layer_idx = 0;
-	UI_Object* layer_ptr = nullptr;	
+	List<UI_Object*>& GetLayers()
+	{
+		return layers;
+	}
 
+	const List<UI_Object*>& GetLayers() const
+	{
+		return layers;
+	}
+
+protected:	
 	enum class UI_ContainerAlign
 	{
 		Begin = 1,		///< Align to begin of layer
@@ -80,18 +71,20 @@ protected:
 	
 	int& GetAxis(Point2_i& p, bool inverse = false) const
 	{
-		return (type == UI_ContainerType::Vertical) == !inverse ? p.y : p.x;
+		return (type == UI_OrientationType::Vertical) == !inverse ? p.y : p.x;
 	}
 	
 	int GetAxis(const Point2_i& p, bool inverse = false) const
 	{
-		return (type == UI_ContainerType::Vertical) == !inverse ? p.y : p.x;
+		return (type == UI_OrientationType::Vertical) == !inverse ? p.y : p.x;
 	}
+
+	virtual void GetLength(int& before, int& after) const;
 
 	UI_ContainerAlign GetContainerAlign(bool inverse = false) const
 	{
 		UI_ContainerAlign align = UI_ContainerAlign::Begin;
-		if ((type == UI_ContainerType::Vertical) == !inverse)
+		if ((type == UI_OrientationType::Vertical) == !inverse)
 		{
 			if (GetYAlign() == UI_YAlign::CENTER)
 				align = UI_ContainerAlign::Center;
@@ -109,22 +102,16 @@ protected:
 	}
 
 	void RefreshAlign() override;
-	void UpdateLayer();
 	
 	void ObjectDraw(LetoScreen_V1* screen) override;
-	
-	bool ObjectOnEvent(const AppEvent& event) override;
 
+	bool ObjectOnEvent(const AppEvent& event) override;
+	
 	void ObjectLoop() override;
-	
-	void OnPrev();
-	void OnNext();
-	void OnRotate(bool left);
-	
+		
 private:
-	UI_ContainerType type;
+	UI_OrientationType type;
 	List<UI_Object*> layers;
-	int begin_idx{ -1 };
 	uint32_t margin{ 2 };
 };
 
