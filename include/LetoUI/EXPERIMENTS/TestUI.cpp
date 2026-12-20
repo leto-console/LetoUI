@@ -110,7 +110,7 @@ TestMenu_Scene::TestMenu_Scene(ISceneManager* scene_manager, CallbackCaller::cal
     UI_Dialog* dialog = leto_new UI_Dialog{{100, 80}, this};
     AddChild(dialog);
     dialog->SetPosition({30, 20});
-    dialog->SetMessage("Hello", 20);
+    dialog->SetMessage("Hello my dear friend!\nI want to say", 30);
 
     UI_LabelButton* button = leto_new UI_LabelButton({}, &dialog->Menu(), leto_new UI_DialogChanger{dialog, false});
     button->InitBaseCatchers();

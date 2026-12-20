@@ -19,7 +19,7 @@ class UI_Clonable
 public:
     UI_Clonable() = default;
 
-    UI_Element* Clone() { return new(self()->GetAllocator()) UI_Element{*self()}; }
+    constexpr UI_Element* Clone() const { return new(self()->GetAllocator()) UI_Element{*self()}; }
 
 protected:
 	UI_Element*	        self()			{ return static_cast<UI_Element*>(this); }

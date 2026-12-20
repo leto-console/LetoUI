@@ -47,7 +47,7 @@ UI_Dialog::UI_Dialog(Point2_i size, UI_Object* parent)
     menu.InitBaseCatchers();
     menu.EncoderCatch(SYSTEM_ENC_MAIN);
     menu.SetAlign(UI_XAlign::CENTER, UI_YAlign::TOP);
-    menu.SetMargin(4);
+    menu.SetMargin(2);
     menu.Select();
 
     Hide();

@@ -66,7 +66,16 @@ public:
 protected:
 	void ObjectDraw(LetoScreen_V1* screen) override;
 
-	Point2_i GetTextPosition() const;
+	/**
+	 * @param[in] iterator Текстовый итератор
+	 * @param[out] point Координата отрисовки строки текста
+	 * @param[in] line Стартовая линия отрисовки
+	 * @param[out] text Тест для отрисовки
+	 */
+	bool GetTextLine(StaticTextViewIterator& iterator, Point2_i& point, int& line, StaticTextView& text) const;
+	int GetTextHeight() const;
+	Point2_i GetTextAligning() const;
+	
 	void RefreshAlign() override;
 
 private:
@@ -76,6 +85,7 @@ private:
 	RGBColor label_background_color = BlackColor;
 	bool label_inverse = false;
 
+	int text_line_height{};
 	Point2_i align_offset{};
 
 	LetoTextStyle_V1 label_style{1, 1};

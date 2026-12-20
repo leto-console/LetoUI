@@ -2,7 +2,7 @@
 
 NEW_LETO_UI_USING
 
-Point2_i UI_Alignable::AlignRect(Rect_i rect)
+Point2_i UI_Alignable::AlignRect(Rect_i rect) const
 {		
     rect.pos.x = 0;
     rect.pos.y = 0;

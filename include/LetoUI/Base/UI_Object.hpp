@@ -91,12 +91,12 @@ public:
 	}
 	virtual ~UI_Object() = default;
 
-	const LetoAllocator_V1* GetAllocator() const
+	constexpr const LetoAllocator_V1* GetAllocator() const
 	{
 		return childs.get_allocator();
 	}
 
-	const UI_Object* GetParent() const
+	constexpr const UI_Object* GetParent() const
 	{
 		return parent;
 	}
@@ -147,7 +147,7 @@ public:
 	}
 	void Hover() 			{ Hover(true); }
 	void Unhover() 			{ Hover(false); }
-	bool IsHovered() const { return CheckFlag(UIF_HOVERED); }
+	bool IsHovered() const 	{ return CheckFlag(UIF_HOVERED); }
 
 	Rect_i GetRect() const { return object_rect; }
 
@@ -160,7 +160,7 @@ public:
 			Invalidate();
 		}
 	}
-	Point2_i GetPosition() const { return object_rect.pos; }
+	constexpr Point2_i GetPosition() const { return object_rect.pos; }
 	
 	void SetSize(Point2_i size) 
 	{ 
@@ -171,9 +171,9 @@ public:
 			Invalidate();
 		}
 	}
-	Point2_i GetSize() const { return object_rect.size; }
+	constexpr Point2_i GetSize() const { return object_rect.size; }
 
-	bool InRect(const Rect_i& rect) const
+	constexpr bool InRect(const Rect_i& rect) const
 	{
 		return object_rect.In(rect);
 	}
