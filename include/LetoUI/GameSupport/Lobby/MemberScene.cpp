@@ -60,10 +60,10 @@ void MemberScene::Loop()
     }
 
     for (UI_Label& label : members_text)
-        label.Disable();
+        label.Hide();
 
     for (UI_Circle& circle : members_ready)
-        circle.Disable();
+        circle.Hide();
 
     RefreshLobby();
 

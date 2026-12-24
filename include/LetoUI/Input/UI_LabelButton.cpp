@@ -29,7 +29,9 @@ void UI_LabelButton::ObjectDraw(LetoScreen_V1 *screen)
 
     if (IsSelected())
     {
-        back_clr = TransparentColor;
+        bound_clr = TransparentColor;
+        back_clr =  GrayColor; 
+        text_clr = GetBackroundColor();
     }
     else if (IsHovered())
     {
