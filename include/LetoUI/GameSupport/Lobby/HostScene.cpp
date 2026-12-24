@@ -18,7 +18,6 @@ HostScene::HostScene(ISceneManager* game, LobbyScene* main_scene, uint8_t max_co
     label_text.SetPosition({0, 10});
     label_text.SetSize({160, 10});
     label_text.SetXAlign(UI_XAlign::CENTER);
-    label_text.Enable();
     
     int y_pos = 22;
     status_text = label_text;
@@ -34,12 +33,12 @@ HostScene::HostScene(ISceneManager* game, LobbyScene* main_scene, uint8_t max_co
         members_ready[i].SetSize({2, 2});
         members_ready[i].SetMainColor(GreenColor);
         members_ready[i].SetPosition({x_ready, y_pos + 3});
-        members_ready[i].Enable();
+        members_ready[i].Hide();
 
         members_text[i] = label_text;
         members_text[i].SetPosition({x_ready + 6, y_pos});
         members_text[i].SetXAlign(UI_XAlign::LEFT);
-        members_text[i].Enable();
+        members_text[i].Hide();
 
         y_pos += 8;
     }
@@ -135,25 +134,25 @@ void HostScene::Loop()
 void HostScene::RefreshMembers()
 {
     for (UI_Label& label : members_text)
-        label.Disable();
+        label.Hide();
 
     for (UI_Circle& circle : members_ready)
-        circle.Disable();
+        circle.Hide();
     
     if (!opened) return;
 
     bool ready_all = true;
     for (int i = 0; i < lobby.connected; ++i)
     {                
-        WebDeviceInfo_V1 info;
-        if (leto_api_v1->Web->FindDeviceNear(lobby.members[i], &info))
+        static WebDeviceInfo_V1 info[6]{};
+        if (leto_api_v1->Web->FindDeviceNear(lobby.members[i], &info[i]))
         {
-            members_text[i].SetText(info.web_name);
-            members_text[i].SetTextColor(info.id == leto::globals::GetDeviceID() ? label_text.GetBackroundColor() : static_cast<LetoColor_V1>(WhiteColor));
-            members_text[i].SetColorInverse(info.id == lobby.owner);
-            members_text[i].Enable();
-            if (info.flags & WD_FLAG_READY)
-                members_ready[i].Enable();
+            members_text[i].SetText(info[i].web_name);
+            members_text[i].SetTextColor(info[i].id == leto::globals::GetDeviceID() ? label_text.GetBackroundColor() : static_cast<LetoColor_V1>(WhiteColor));
+            members_text[i].SetColorInverse(info[i].id == lobby.owner);
+            members_text[i].Show();
+            if (info[i].flags & WD_FLAG_READY)
+                members_ready[i].Show();
             else
                 ready_all = false;
         }

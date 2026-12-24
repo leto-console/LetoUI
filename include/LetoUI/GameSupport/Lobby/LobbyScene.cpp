@@ -23,7 +23,6 @@ LobbyScene::LobbyScene(ISceneManager* game, uint8_t max_count,
     select_label.SetSize({160, 30});
     select_label.SetXAlign(UI_XAlign::CENTER);
     select_label.SetFont(leto_font);
-    select_label.Enable();
 
     select_menu.InitBaseCatchers();
     select_menu.EnableReadyLogic();
