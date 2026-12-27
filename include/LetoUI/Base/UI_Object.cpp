@@ -1,11 +1,13 @@
 #include "UI_Object.hpp"
 
+#include <Graphics/Invalidation.hpp>
+
 NEW_LETO_UI_USING
 
 
 void UI_Object::InvalidateRect(const Rect_i &rect)
 {
-	//leto::graphics::InvalidateRect(rect.pos, rect.size);
+	leto::graphics::InvalidateRect(rect);
 }
 
 void UI_Object::Invalidate()
